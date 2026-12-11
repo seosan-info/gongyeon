@@ -1,0 +1,3533 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>🎭 아이랑 복지공연</title>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --surface-2: #F3EDE3;
+    --border: #E6DDD0;
+    --text: #1C1917;
+    --text-muted: #6B625B;
+    --accent: #9F1239;
+    --accent-soft: #FFE4E6;
+    --accent-text: #881337;
+    --gold: #B45309;
+    --gold-soft: #FEF3C7;
+    --green: #15803D;
+    --green-soft: #DCFCE7;
+    --shadow: 0 2px 10px rgba(28, 25, 23, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141113;
+      --surface: #1E191C;
+      --surface-2: #282125;
+      --border: #382E34;
+      --text: #F5F0EB;
+      --text-muted: #A89F99;
+      --accent: #FB7185;
+      --accent-soft: #4C1D28;
+      --accent-text: #FECDD3;
+      --gold: #FBBF24;
+      --gold-soft: #45290B;
+      --green: #4ADE80;
+      --green-soft: #143321;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 16px 14px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  /* Header / Playbill Masthead */
+  .masthead {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 16px 14px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+  }
+  .masthead-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .title {
+    margin: 0;
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .update-pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .kpi {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 10px 10px;
+    text-align: center;
+  }
+  .kpi-num {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+  .kpi-label {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .rule-toggle {
+    margin-top: 12px;
+    border-top: 1px dashed var(--border);
+    padding-top: 10px;
+  }
+  .rule-toggle summary {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .rule-toggle summary::-webkit-details-marker { display: none; }
+  .rule-body {
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+  .rule-body ul {
+    margin: 0;
+    padding-left: 16px;
+  }
+  .rule-body li + li { margin-top: 4px; }
+
+  .action-bar {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-prompt {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 13px;
+    border-radius: 11px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+
+  /* Sticky Filter Controls */
+  .controls {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tab-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .tab-strip::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chip.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+  .chip.sub.active {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+
+  .search-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13.5px;
+    font-family: inherit;
+  }
+
+  /* Performance Cards Grid */
+  .section-head {
+    margin: 18px 2px 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .section-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .section-count {
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 680px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .ticket {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 15px 15px 13px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    position: relative;
+  }
+  .ticket.done {
+    opacity: 0.7;
+  }
+  .ticket-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+  }
+  .badge.pick {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+  .badge.month {
+    background: var(--gold-soft);
+    color: var(--gold);
+  }
+  .badge.region {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+  .badge.age {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .ticket-title {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .ticket-venue {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-top: 2px;
+  }
+
+  .meta-list {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 10px;
+    font-size: 13px;
+    padding: 9px 11px;
+    background: var(--surface-2);
+    border-radius: 11px;
+  }
+  .meta-k {
+    color: var(--text-muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .meta-v {
+    color: var(--text);
+    word-break: keep-all;
+  }
+
+  .ticket-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .ticket-foot {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .toggles {
+    display: flex;
+    gap: 6px;
+  }
+  .icon-btn {
+    padding: 6px 10px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .icon-btn.on-wish {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+  .icon-btn.on-done {
+    background: var(--green-soft);
+    color: var(--green);
+    border-color: var(--green);
+  }
+  .link-btn {
+    padding: 7px 12px;
+    border-radius: 9px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* All 20 Venues Directory */
+  .venue-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 680px) {
+    .venue-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .venue-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .venue-name {
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .venue-area {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .venue-status {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .venue-status.has {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+  .venue-status.none {
+    background: var(--surface-2);
+    color: var(--text-muted);
+  }
+
+  .empty {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    padding: 26px 16px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13.5px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="masthead-top">
+      <div>
+        <h1 class="title">🎭 아이랑 복지공연</h1>
+        <p class="subtitle">문화생활 지원 공연장 20곳 · 유아·초등·성인 유료공연<br>12월 44편 · 1월 20편 (이번 주말 10편)</p>
+      </div>
+      <span class="update-pill" id="lastUpdated">갱신: 2026-12-11 15:20 · 매주 월 11:00 자동</span>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-num" id="kpiTotal">0</div>
+        <div class="kpi-label">12~1월 관람 가능</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num" id="kpiLocal">0</div>
+        <div class="kpi-label">충남·세종</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num" id="kpiWish">0</div>
+        <div class="kpi-label">찜한 공연</div>
+      </div>
+    </div>
+
+    <details class="rule-toggle">
+      <summary>
+        <span>📋 안내 사항</span>
+        <span>▼</span>
+      </summary>
+      <div class="rule-body">
+        <ul>
+          <li><strong>대상 공연:</strong> 문화생활 지원 공연장 20곳의 유료공연 전체 (무료공연 제외)</li>
+          <li><strong>관람 연령:</strong> 유아(36개월 이하)·어린이/초등·성인/일반 공연 모두 포함</li>
+          <li><strong>예매 확인:</strong> 잔여석·가격은 각 예매처 기준이며 매주 월요일 11시 업데이트됩니다</li>
+        </ul>
+      </div>
+    </details>
+
+    <div class="action-bar">
+      <button class="btn-secondary" type="button" id="scrollVenuesBtn">🏛️ 지원 공연장 20곳 보기</button>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="tab-strip" id="monthTabs">
+      <button class="chip active" data-month="all">전체 (12~1월)</button>
+      <button class="chip" data-month="soon">이번 주말 (12/12~13)</button>
+      <button class="chip" data-month="2026-12">12월</button>
+      <button class="chip" data-month="2027-01">1월</button>
+    </div>
+    <div class="tab-strip" id="regionTabs">
+      <button class="chip sub active" data-region="all">전체 지역</button>
+      <button class="chip sub" data-region="충남·세종">충남·세종</button>
+      <button class="chip sub" data-region="경기·인천">경기·인천</button>
+      <button class="chip sub" data-region="wish">♥ 찜한 공연</button>
+    </div>
+    <div class="tab-strip" id="ageTabs">
+      <button class="chip sub active" data-age="all">전체 연령</button>
+      <button class="chip sub" data-age="infant">🍼 유아(36개월 이하)</button>
+      <button class="chip sub" data-age="kid">🧒 어린이·초등</button>
+      <button class="chip sub" data-age="adult">🎭 성인·일반</button>
+    </div>
+    <div class="search-row">
+      <input class="search-input" id="searchInput" type="search" placeholder="공연명 또는 공연장 검색 (예: 서산, 도고, 호두까기)">
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h2 class="section-title">예매·관람 가능 공연</h2>
+    <span class="section-count" id="listCount">0건</span>
+  </div>
+  <div class="grid" id="perfGrid">
+        <article class="ticket" data-id="seosan-hiphop-2026-12" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">오늘 공연</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">기획공연 힙합콘서트 낭만비행: 원슈타인 &amp; 자이언티</h3>
+            <div class="ticket-venue">서산시문화회관 대공연장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-11(금) 19:30</span>
+            <span class="meta-k">연령</span><span class="meta-v">관람연령은 예매처 공지 확인</span>
+            <span class="meta-k">가격</span><span class="meta-v">S석 40,000원 / A석 30,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">미표기</span>
+          </div>
+          <p class="ticket-note">서산에서 유일한 힙합 콘서트 · 당일 잔여석은 현장·전화(041-661-8031) 확인</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('seosan-hiphop-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('seosan-hiphop-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.seosan.go.kr/culture/index.do">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="hwaseong-bebefin-2026-12" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">이번 주말</span><span class="badge month">12월</span><span class="badge region">경기·인천</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">&lt;베베핀, 두근두근 새친구&gt;</h3>
+            <div class="ticket-venue">화성아트홀 (화성시민회관)</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-12(토) 11:00, 14:00, 16:30</span>
+            <span class="meta-k">연령</span><span class="meta-v">12개월 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">VIP 77,000원 / R 55,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">70분</span>
+          </div>
+          <p class="ticket-note">NOL 예매 중 · 1인 1티켓(36개월 미만도 티켓 필요)</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('hwaseong-bebefin-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('hwaseong-bebefin-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://nol.yanolja.com/ticket/products/26015180">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="hwaseong-kimdaejin-2026-12" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">클래식</span><span class="badge month">12월</span><span class="badge region">경기·인천</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">김대진 with Rising Artist Ⅱ</h3>
+            <div class="ticket-venue">반석아트홀 (동탄복합문화센터)</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-12(토) 17:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">8세(초등학생) 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 30,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">1시간 50분</span>
+          </div>
+          <p class="ticket-note">피아노 김대진 + 한예종 신예 협연 · 동탄역 인근</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('hwaseong-kimdaejin-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('hwaseong-kimdaejin-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://hac.hcf.or.kr/pfmc/list.do?sc_pfmcSeCd=001">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="suwon-jangan-santa-2026-12" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">이번 주말</span><span class="badge month">12월</span><span class="badge region">경기·인천</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">뮤지컬 &lt;메리크리스마스 산타할아버지&gt;</h3>
+            <div class="ticket-venue">수원 장안구민회관 한누리아트홀</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-12(토) 13·15·17시 / 13(일) 11·14·16시</span>
+            <span class="meta-k">연령</span><span class="meta-v">전체관람가</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 40,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">60분</span>
+          </div>
+          <p class="ticket-note">네이버N예약·예스24 예매 중</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('suwon-jangan-santa-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('suwon-jangan-santa-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://littleshow.kr/show/suwon-merikeuriseumaseu-santahalabeoji-2026-12">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="sejong-superwings-2026-12" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">이번 주말</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">뮤지컬 &lt;슈퍼윙스&gt; 세종</h3>
+            <div class="ticket-venue">세종문화예술회관 대공연장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-12(토) 11:00, 14:00, 16:30</span>
+            <span class="meta-k">연령</span><span class="meta-v">전체관람가</span>
+            <span class="meta-k">가격</span><span class="meta-v">사전예약 19,900원 (정가 50,000원)</span>
+            <span class="meta-k">시간</span><span class="meta-v">70분</span>
+          </div>
+          <p class="ticket-note">4매 79,600원(지원 한도 내) · 티켓링크·NOL 예매 중</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('sejong-superwings-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('sejong-superwings-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.ticketlink.co.kr/product/65930">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="cheonan-seonghwan-jipsatv-2026-12" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">이번 주말 · 충남 인기 1위</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">뮤지컬 &lt;집사TV 시즌2 Part.2&gt;</h3>
+            <div class="ticket-venue">천안시성환문화회관 대공연장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-12(토) 11:00·14:00·16:30 / 13(일) 11:00·14:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">24개월 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">정가 70,000원 (회관 할인 39,500원)</span>
+            <span class="meta-k">시간</span><span class="meta-v">70분</span>
+          </div>
+          <p class="ticket-note">티켓링크·NOL 예매 중 · 4매 158,000원(한도 초과)</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('cheonan-seonghwan-jipsatv-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('cheonan-seonghwan-jipsatv-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.ticketlink.co.kr/bridge/1342">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="dangjin-classic-2026-12" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">5천원 클래식</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">사랑과 감사의 하모니 콘서트: 겨울밤의 클래식 산책</h3>
+            <div class="ticket-venue">당진문예의전당 대공연장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-12(토) 17:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">만 7세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 5,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">1시간 30분</span>
+          </div>
+          <p class="ticket-note">당진음악협회 정기 콘서트 · 4인 20,000원</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('dangjin-classic-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('dangjin-classic-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://allgongyeon.com/p/PF305442">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="dogo-deokgu-2026-12" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">⭐ 이번 주말 마지막</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">인형극 &lt;덕구야 장터 가자&gt;</h3>
+            <div class="ticket-venue">아산 도고아트홀</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-12(토)~13(일) 13:30, 15:30</span>
+            <span class="meta-k">연령</span><span class="meta-v">전체관람가 (36개월 미만 무료)</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 5,000원 (성인2+아이 10,000원)</span>
+            <span class="meta-k">시간</span><span class="meta-v">45분</span>
+          </div>
+          <p class="ticket-note">서산에서 차 40~50분 · 13일(일) 종료 · 도고아트홀 회원 로그인 예매(당일 12:00 잔여석 현장 매표)</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('dogo-deokgu-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('dogo-deokgu-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://dogoarthall.co.kr/ko/02/show/view/49/">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="incheon-seogu-nutcracker-2026-12" data-age="kid,adult">
+          <div class="ticket-badges">
+            <span class="badge pick">발레</span><span class="badge month">12월</span><span class="badge region">경기·인천</span><span class="badge age age-kid">🧒 초등</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">정형일 BALLET CREATIVE &lt;호두까기 인형&gt;</h3>
+            <div class="ticket-venue">서해구문화회관 대공연장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-12(토) 회차는 예매처 확인</span>
+            <span class="meta-k">연령</span><span class="meta-v">만 5세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 40,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">미표기</span>
+          </div>
+          <p class="ticket-note">서구 공동기획 발레 · 4인 160,000원(한도 초과)</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('incheon-seogu-nutcracker-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('incheon-seogu-nutcracker-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.seo.incheon.kr/open_content/culture/cultureListAll.do">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="namdong-hanwoongwon-2026-12" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">판소리X밴드</span><span class="badge month">12월</span><span class="badge region">경기·인천</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">한웅원밴드 X 유태평양: 그루브 in 판소리</h3>
+            <div class="ticket-venue">남동소래아트홀 소래극장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-12(토) 16:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">만 7세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 20,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">1시간 20분</span>
+          </div>
+          <p class="ticket-note">국악과 재즈의 만남 · 4인 80,000원</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('namdong-hanwoongwon-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('namdong-hanwoongwon-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.namdongcf.or.kr/">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="yesan-sauichanmi-2026-12" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">뮤지컬</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">뮤지컬 &lt;사의 찬미&gt;</h3>
+            <div class="ticket-venue">충남도청 문예회관 (예산 삽교)</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-14(월) 19:30 / 15(화) 19:30</span>
+            <span class="meta-k">연령</span><span class="meta-v">만 14세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">R석 30,000원 / S석 25,000원 / A석 20,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">1시간 40분</span>
+          </div>
+          <p class="ticket-note">이진혁·정지은·김재범 출연 · 2회차 12/15</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('yesan-sauichanmi-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('yesan-sauichanmi-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.chungnam.go.kr/art.do">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="sejong-winter-symphony-2026-12" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">송년 클래식</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">세종문화예술회관 송년특별공연: A Winter Symphony</h3>
+            <div class="ticket-venue">세종문화예술회관 대공연장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-16(수) 19:30</span>
+            <span class="meta-k">연령</span><span class="meta-v">만 7세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">R석 35,000원 / S석 20,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">1시간 30분</span>
+          </div>
+          <p class="ticket-note">백윤학·김현수 출연 · 조치원</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('sejong-winter-symphony-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('sejong-winter-symphony-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.sjac.or.kr/culture/main/view">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="incheon-seogu-songnyeon-2026-12" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">송년 클래식</span><span class="badge month">12월</span><span class="badge region">경기·인천</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">2026 송년음악회 &lt;라흐마니노프 3개의 피아노 협주곡&gt;</h3>
+            <div class="ticket-venue">서해구문화회관 대공연장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-17(목) 19:30</span>
+            <span class="meta-k">연령</span><span class="meta-v">초등학생 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">S석 20,000원(1층) / R석 10,000원(2층)</span>
+            <span class="meta-k">시간</span><span class="meta-v">미표기</span>
+          </div>
+          <p class="ticket-note">일리야 라쉬코프스키 협연 · R석은 4인 40,000원</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('incheon-seogu-songnyeon-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('incheon-seogu-songnyeon-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.seo.incheon.kr/open_content/culture/cultureListAll.do">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="dangjin-scapin-2026-12" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">국립극단</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">국립극단 연극 &lt;스카팽&gt;</h3>
+            <div class="ticket-venue">당진문예의전당 대공연장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-18(금) 19:30 / 19(토)·20(일) 14:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">만 7세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 20,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">2시간</span>
+          </div>
+          <p class="ticket-note">4인 80,000원(지원 한도 내) · 몰리에르 희극</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('dangjin-scapin-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('dangjin-scapin-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://allgongyeon.com/p/PF304649">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="namdong-appawa-2026-12" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">36개월+ · 1.29만</span><span class="badge month">12월</span><span class="badge region">경기·인천</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">어린이 참여공연 &lt;아빠와 난 초등1학년&gt;</h3>
+            <div class="ticket-venue">남동소래아트홀 소래극장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-18(금) 19:30 / 19(토) 11:00, 14:00, 16:30</span>
+            <span class="meta-k">연령</span><span class="meta-v">36개월 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 40,000원 (사전예약 12,900원)</span>
+            <span class="meta-k">시간</span><span class="meta-v">70분</span>
+          </div>
+          <p class="ticket-note">금요일 저녁 회차 있음 · 온라인 예매</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('namdong-appawa-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('namdong-appawa-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://littleshow.kr/show/namdong-eorini-chamyeogongyeon-appawa-nan-chodeung1haknyeon-2026-12">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="sejong-dresser-2026-12" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">연극</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">연극 &lt;더 드레서&gt;</h3>
+            <div class="ticket-venue">세종예술의전당</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-18(금) 19:30 / 19(토) 15:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">만 11세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">R석 50,000원 / S석 40,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">1시간 40분</span>
+          </div>
+          <p class="ticket-note">박근형·정동환·송승환·오만석 출연 · NOL 예매 중</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('sejong-dresser-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('sejong-dresser-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://nol.yanolja.com/ticket/products/26012370">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="ansan-sea-2026-12" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">연극</span><span class="badge month">12월</span><span class="badge region">경기·인천</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">연극 &lt;해수면 8천미터 지평선에서&gt;</h3>
+            <div class="ticket-venue">안산문화예술의전당</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-18(금) 19:30 / 19(토)·20(일) 15:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">만 7세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 30,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">1시간 20분</span>
+          </div>
+          <p class="ticket-note">김수현·윤현길 출연</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('ansan-sea-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('ansan-sea-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.ansanart.com/">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="cheonan-opera-rita-2026-12" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">오페라</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">오페라 &lt;리타&gt; (Opera Rita)</h3>
+            <div class="ticket-venue">천안예술의전당</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-18(금) 19:30 / 19(토) 15:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">6세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 20,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">1시간 50분</span>
+          </div>
+          <p class="ticket-note">천안오페라단 · 전석 2만원이라 가족 4인 80,000원</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('cheonan-opera-rita-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('cheonan-opera-rita-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://nol.yanolja.com/ticket/products/26017250">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="cheonan-chorus-newyear-2026-12" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">1만원</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">천안시립교향악단·합창단 정기연주회: 송년음악회</h3>
+            <div class="ticket-venue">천안예술의전당</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-18(금) 19:30</span>
+            <span class="meta-k">연령</span><span class="meta-v">8세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 10,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">1시간 30분</span>
+          </div>
+          <p class="ticket-note">차영회·이아경·국윤종 출연 · 4인 40,000원</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('cheonan-chorus-newyear-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('cheonan-chorus-newyear-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&amp;mt20Id=PF306940">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="suwon-jangan-rudolph-2026-12" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">12월</span><span class="badge month">12월</span><span class="badge region">경기·인천</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">&lt;산타와 루돌프&gt;</h3>
+            <div class="ticket-venue">수원 장안구민회관 한누리아트홀</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-19(토) 11·14·16시 / 20(일) 11·14시</span>
+            <span class="meta-k">연령</span><span class="meta-v">전 연령</span>
+            <span class="meta-k">가격</span><span class="meta-v">18,000~20,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">-</span>
+          </div>
+          <p class="ticket-note">네이버예약·예스24 예매 중</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('suwon-jangan-rudolph-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('suwon-jangan-rudolph-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://littleshow.kr/show/suwon-santawa-rudolpeu-2026-12">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="dogo-kotgumeong-2026-12" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">5천원</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">가족뮤지컬 &lt;콧구멍을 후비면&gt;</h3>
+            <div class="ticket-venue">아산 도고아트홀</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-19(토)~20(일) 13:30, 15:30</span>
+            <span class="meta-k">연령</span><span class="meta-v">전체관람가 (36개월 미만 무료)</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 5,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">약 45분</span>
+          </div>
+          <p class="ticket-note">도고아트홀 회원 로그인 예매 · 당일 12:00 잔여석 현장 매표</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('dogo-kotgumeong-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('dogo-kotgumeong-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://dogoarthall.co.kr/ko/02/show/view/50/">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="gyeyang-nangman-2026-12" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">포크 콘서트</span><span class="badge month">12월</span><span class="badge region">경기·인천</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">낭만콘서트 뮤직페스타 season2: 자전거 탄 풍경 &amp; 여행스케치</h3>
+            <div class="ticket-venue">계양문화회관 대공연장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-19(토) 17:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">만 7세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 30,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">미표기</span>
+          </div>
+          <p class="ticket-note">부모 세대 포크 무대 · 계양구청 옆</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('gyeyang-nangman-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('gyeyang-nangman-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://allgongyeon.com/p/PF304759">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="incheon-art-gwanghwamun-2026-12" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">뮤지컬</span><span class="badge month">12월</span><span class="badge region">경기·인천</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">뮤지컬 &lt;광화문연가&gt; 인천</h3>
+            <div class="ticket-venue">인천문화예술회관 대공연장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-19(토)~20(일) 14:00, 18:30</span>
+            <span class="meta-k">연령</span><span class="meta-v">8세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">VIP 158,000 / R 138,000 / S 110,000 / A 88,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">2시간 30분</span>
+          </div>
+          <p class="ticket-note">손준호·이석훈·차지연 · 유료회원 20% 할인</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('incheon-art-gwanghwamun-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('incheon-art-gwanghwamun-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.incheon.go.kr/art">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="hwaseong-harmonize-2026-12" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">송년 콘서트</span><span class="badge month">12월</span><span class="badge region">경기·인천</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">송년기획 &lt;하모나이즈 콘서트&gt; Winter&amp;Christmas with 손승연</h3>
+            <div class="ticket-venue">화성아트홀 (화성시민회관)</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-19(토) 17:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">8세(초등학생) 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">R석 40,000원 / S석 30,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">1시간 40분</span>
+          </div>
+          <p class="ticket-note">손승연 크리스마스 무대 · 병점 유앤아이센터</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('hwaseong-harmonize-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('hwaseong-harmonize-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://hac.hcf.or.kr/pfmc/list.do?sc_pfmcSeCd=001">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="yesan-hoduk-2026-12" data-age="kid,adult">
+          <div class="ticket-badges">
+            <span class="badge pick">발레</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-kid">🧒 초등</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">발레 &lt;호두까기인형&gt; (충남도청)</h3>
+            <div class="ticket-venue">충남도청 문예회관 (예산 삽교)</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-21(월) 19:30 / 22(화) 19:30</span>
+            <span class="meta-k">연령</span><span class="meta-v">48개월 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">R석 30,000원 / S석 25,000원 / A석 20,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">2시간</span>
+          </div>
+          <p class="ticket-note">1회차 12/21 김민영·박종희, 2회차 12/22</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('yesan-hoduk-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('yesan-hoduk-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.chungnam.go.kr/art.do">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="ansan-gujabeom-2026-12" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">클래식</span><span class="badge month">12월</span><span class="badge region">경기·인천</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">구자범의 겨울 음악회 Melancholy in Christmas</h3>
+            <div class="ticket-venue">안산문화예술의전당 달맞이극장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-23(수) 19:30</span>
+            <span class="meta-k">연령</span><span class="meta-v">만 7세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">R석 30,000원 / S석 20,000원 / A석 10,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">1시간 20분</span>
+          </div>
+          <p class="ticket-note">A석 10,000원이면 4인 40,000원</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('ansan-gujabeom-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('ansan-gujabeom-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.ansanart.com/">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="namdong-matine-2026-12" data-age="kid,adult">
+          <div class="ticket-badges">
+            <span class="badge pick">1만원 국악</span><span class="badge month">12월</span><span class="badge region">경기·인천</span><span class="badge age age-kid">🧒 초등</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">마티네콘서트 마실: 반쪽이 이야기</h3>
+            <div class="ticket-venue">남동소래아트홀 소래극장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-23(수) 11:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">만 7세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 10,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">1시간</span>
+          </div>
+          <p class="ticket-note">낮 11시 공연 · 아이와 방학 전 관람용</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('namdong-matine-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('namdong-matine-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.namdongcf.or.kr/">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="dangjin-josumi-2026-12" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">조수미</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">소프라노 조수미: 세계무대 데뷔 40주년 기념 콘서트</h3>
+            <div class="ticket-venue">당진문예의전당 대공연장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-23(수) 19:30</span>
+            <span class="meta-k">연령</span><span class="meta-v">만 7세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">R석 90,000원 / S석 70,000원 / A석 50,000원 / B석 30,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">2시간</span>
+          </div>
+          <p class="ticket-note">B석 30,000원이면 지원 한도 내 2매 가능</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('dangjin-josumi-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('dangjin-josumi-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://allgongyeon.com/p/PF306780">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="yesan-junglelife-2026-12" data-age="kid,adult">
+          <div class="ticket-badges">
+            <span class="badge pick">크리스마스 이브</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-kid">🧒 초등</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">뮤지컬 &lt;정글라이프&gt;</h3>
+            <div class="ticket-venue">충남도청 문예회관 (예산 삽교)</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-24(목) 19:30</span>
+            <span class="meta-k">연령</span><span class="meta-v">8세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">R석 20,000원 / S석 15,000원 / A석 10,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">1시간 50분</span>
+          </div>
+          <p class="ticket-note">4인 A석 40,000원 · 초등 고학년부터</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('yesan-junglelife-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('yesan-junglelife-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.chungnam.go.kr/art.do">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="suwon-baekseol-2026-12" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">9,900원</span><span class="badge month">12월</span><span class="badge region">경기·인천</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">&lt;백설공주&gt;</h3>
+            <div class="ticket-venue">수원 장안구민회관 한누리아트홀</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-25(금) 11·14·16시 / 26(토) 11·14시</span>
+            <span class="meta-k">연령</span><span class="meta-v">전체관람가</span>
+            <span class="meta-k">가격</span><span class="meta-v">현장 35,000원 / 사전예약 9,900원</span>
+            <span class="meta-k">시간</span><span class="meta-v">50분</span>
+          </div>
+          <p class="ticket-note">4매 39,600원(한도 내) · 온라인 예매</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('suwon-baekseol-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('suwon-baekseol-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://littleshow.kr/show/suwon-baekseolgongju-2026-12">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="incheon-seogu-junglebook-2026-12" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">크리스마스 · 인천 인기 6위</span><span class="badge month">12월</span><span class="badge region">경기·인천</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">&lt;정글북&gt;</h3>
+            <div class="ticket-venue">인천서해구문화회관 (구 서구문화회관)</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-25(금) 11:00, 14:00, 16:00 / 26(토) 11:00, 14:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">전체관람가</span>
+            <span class="meta-k">가격</span><span class="meta-v">R석 55,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">60분</span>
+          </div>
+          <p class="ticket-note">NOL·티켓링크 예매 중</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('incheon-seogu-junglebook-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('incheon-seogu-junglebook-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://littleshow.kr/show/incheon-seogu-jeonggeulbuk-2026-12">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="incheon-seogu-hoduk-2026-12" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">크리스마스 · 1.49만</span><span class="badge month">12월</span><span class="badge region">경기·인천</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">&lt;호두까기인형&gt; (소공연장)</h3>
+            <div class="ticket-venue">인천서해구문화회관 (구 서구문화회관)</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-25(금) 11:00, 14:00, 16:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">전체관람가</span>
+            <span class="meta-k">가격</span><span class="meta-v">특별가 14,900원</span>
+            <span class="meta-k">시간</span><span class="meta-v">50분</span>
+          </div>
+          <p class="ticket-note">소공연장 · 네이버 예약</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('incheon-seogu-hoduk-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('incheon-seogu-hoduk-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://booking.naver.com/booking/12/bizes/1742111">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="sejong-santa-bremen-2026-12" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">크리스마스 · 세종 인기 1위</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">뮤지컬 &lt;산타클로스와 브레멘음악대&gt;</h3>
+            <div class="ticket-venue">세종문화예술회관 대공연장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-25(금)~26(토) 11:00, 14:00, 16:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">24개월 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 40,000원 (상시할인 24,000원)</span>
+            <span class="meta-k">시간</span><span class="meta-v">55분</span>
+          </div>
+          <p class="ticket-note">네이버예약·NOL·예스24 예매 중</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('sejong-santa-bremen-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('sejong-santa-bremen-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://littleshow.kr/show/sejongsi-santakeulroseuwa-beuremeneumakdae-2026-12">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="dangjin-hoduk-2026-12" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">크리스마스 · 가까움</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">뮤지컬 &lt;호두까기인형&gt;</h3>
+            <div class="ticket-venue">당진문예의전당 대공연장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-25(금) 11:00, 14:00, 16:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">20개월 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 50,000원 / 예매할인 27,500원 / 4인 25,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">55분</span>
+          </div>
+          <p class="ticket-note">티켓링크·NOL 예매 중 · 3매 82,500원(4매는 한도 초과)</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('dangjin-hoduk-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('dangjin-hoduk-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.ticketlink.co.kr/product/66573">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="dogo-eorinwangja-2026-12" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">크리스마스</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">참여놀이극 &lt;어린왕자를 찾아서&gt;</h3>
+            <div class="ticket-venue">아산 도고아트홀</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-25(금) 13:30, 15:30</span>
+            <span class="meta-k">연령</span><span class="meta-v">전체관람가 (36개월 미만 무료)</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 5,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">약 45분</span>
+          </div>
+          <p class="ticket-note">크리스마스 특별공연 · 도고아트홀 회원 예매</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('dogo-eorinwangja-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('dogo-eorinwangja-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://dogoarthall.co.kr/ko/02/show/view/51/">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="incheon-gyeyang-rapunzel-2026-12" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">12월</span><span class="badge month">12월</span><span class="badge region">경기·인천</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">&lt;라푼젤&gt;</h3>
+            <div class="ticket-venue">인천계양문화회관 대공연장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-26(토) 13:00, 15:00, 17:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">전체관람가 (24개월 미만 무료)</span>
+            <span class="meta-k">가격</span><span class="meta-v">예매할인 22,000원 (정가 40,000원)</span>
+            <span class="meta-k">시간</span><span class="meta-v">55분</span>
+          </div>
+          <p class="ticket-note">NOL티켓 예매 중</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('incheon-gyeyang-rapunzel-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('incheon-gyeyang-rapunzel-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://nol.yanolja.com/ticket/products/26016624">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="namdong-rudolph-2026-12" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">12월 · 인천 인기 7위</span><span class="badge month">12월</span><span class="badge region">경기·인천</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">&lt;루돌프와 산타클로스&gt; 인천 남동</h3>
+            <div class="ticket-venue">남동소래아트홀 소래극장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-26(토) 14·16시 / 27(일) 11·14·16시</span>
+            <span class="meta-k">연령</span><span class="meta-v">전체관람가</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 40,000원 (상시할인 24,000원)</span>
+            <span class="meta-k">시간</span><span class="meta-v">55분</span>
+          </div>
+          <p class="ticket-note">온라인 예매</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('namdong-rudolph-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('namdong-rudolph-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://littleshow.kr/show/namdong-rudolpeuwa-santakeulroseu-2026-12">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="ansan-juhyunmi-2026-12" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">트로트</span><span class="badge month">12월</span><span class="badge region">경기·인천</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">ASAC 콘서트: 주현미, 가요백년을 노래하다</h3>
+            <div class="ticket-venue">안산문화예술의전당</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-26(토) 17:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">만 7세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">1층석 77,000원 / 2층석 55,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">2시간</span>
+          </div>
+          <p class="ticket-note">부모님 모시고 가기 좋은 무대</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('ansan-juhyunmi-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('ansan-juhyunmi-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.ansanart.com/">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="seosan-kandle-2026-12" data-age="kid,adult">
+          <div class="ticket-badges">
+            <span class="badge pick">크리스마스</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-kid">🧒 초등</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">The Kandle [서산] - 지브리·디즈니·캐럴</h3>
+            <div class="ticket-venue">서산시문화회관 소공연장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-26(토) 19:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">만 5세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">VIP석 40,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">1시간</span>
+          </div>
+          <p class="ticket-note">하울·키키·토토로·알라딘·캐롤 메들리 · 서산에서 차 5분</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('seosan-kandle-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('seosan-kandle-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.seosan.go.kr/culture/index.do">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="sejong-gwanghwamun-2026-12" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">뮤지컬</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">뮤지컬 &lt;광화문 연가&gt; 세종</h3>
+            <div class="ticket-venue">세종예술의전당</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-26(토)~27(일) 14:00, 18:30</span>
+            <span class="meta-k">연령</span><span class="meta-v">만 7세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">VIP 160,000 / R 140,000 / S 110,000 / A 90,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">2시간 35분</span>
+          </div>
+          <p class="ticket-note">손준호·이석훈·차지연 출연 · A석 90,000원은 한도 초과</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('sejong-gwanghwamun-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('sejong-gwanghwamun-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://nol.yanolja.com/ticket/products/26013577">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="yesan-choeungjanggun-2026-12" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">가까움 · 1만원</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">어린이 뮤지컬 &lt;최영장군과 황금돌원정대&gt;</h3>
+            <div class="ticket-venue">충남도청 문예회관 (예산 삽교)</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-26(토) 11:00, 14:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">24개월 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 10,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">40분</span>
+          </div>
+          <p class="ticket-note">홍성군·홍주문화관광재단 순회 마지막 회차 · 문의 041-635-3815</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('yesan-choeungjanggun-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('yesan-choeungjanggun-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.chungnam.go.kr/art.do">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="suwon-seongnyang-2026-12" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">12월</span><span class="badge month">12월</span><span class="badge region">경기·인천</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">&lt;성냥팔이 소녀&gt;</h3>
+            <div class="ticket-venue">수원 장안구민회관 한누리아트홀</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-27(일) 13:00, 15:00, 17:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">24개월 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 40,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">55분</span>
+          </div>
+          <p class="ticket-note">온라인 예매</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('suwon-seongnyang-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('suwon-seongnyang-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://littleshow.kr/show/suwon-seongnyangpali-sonyeo-2026-12-2">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="cheonan-mozart-2026-12" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">백건우</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">천안예술의전당 송년음악회: FROM MOZART TO BEETHOVEN</h3>
+            <div class="ticket-venue">천안예술의전당</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-27(일) 18:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">만 7세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">R석 70,000원 / S석 50,000원 / A석 30,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">2시간</span>
+          </div>
+          <p class="ticket-note">백건우 협연 + 베토벤 9번 합창 · A석 30,000원</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('cheonan-mozart-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('cheonan-mozart-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://nol.yanolja.com/ticket/products/26014389">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="sejong-knco-2026-12" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">송년음악회</span><span class="badge month">12월</span><span class="badge region">충남·세종</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">KNCO와 함께하는 세종예술의전당 송년음악회: JUST BESIDE</h3>
+            <div class="ticket-venue">세종예술의전당</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2026-12-30(수) 19:30</span>
+            <span class="meta-k">연령</span><span class="meta-v">8세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">무대석 50,000원 / R석 40,000원 / S석 30,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">1시간 30분</span>
+          </div>
+          <p class="ticket-note">홍석원·김현서 출연 · S석 30,000원 1인 2매 가능</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('sejong-knco-2026-12')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('sejong-knco-2026-12')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.sjac.or.kr/culture/main/view">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="suwon-jangan-magic-2027-01" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">1월</span><span class="badge month">1월</span><span class="badge region">경기·인천</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">&lt;더: 매직서커스&gt;</h3>
+            <div class="ticket-venue">수원 장안구민회관 한누리아트홀</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2027-01-09(토) 11:00, 13:00, 15:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">24개월 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 50,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">60분</span>
+          </div>
+          <p class="ticket-note">온라인 예매</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('suwon-jangan-magic-2027-01')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('suwon-jangan-magic-2027-01')">관람</button>
+            </div>
+            <a class="link-btn" href="https://littleshow.kr/show/suwon-deo-maejikseokeoseu-2027-01">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="namdong-junglebook-2027-01" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">1월 · 9,900원</span><span class="badge month">1월</span><span class="badge region">경기·인천</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">&lt;정글북&gt; 인천 남동</h3>
+            <div class="ticket-venue">남동소래아트홀 소래극장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2027-01-09(토) 11:00, 14:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">전체관람가</span>
+            <span class="meta-k">가격</span><span class="meta-v">1인권 14,900원 / 특가 9,900원</span>
+            <span class="meta-k">시간</span><span class="meta-v">50분</span>
+          </div>
+          <p class="ticket-note">온라인 예매</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('namdong-junglebook-2027-01')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('namdong-junglebook-2027-01')">관람</button>
+            </div>
+            <a class="link-btn" href="https://littleshow.kr/show/namdong-jeonggeulbuk-2027-01">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="ansan-fly-2027-01" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">콘서트</span><span class="badge month">1월</span><span class="badge region">경기·인천</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">FLY TO THE SKY TOUR: Ⅱ [안산]</h3>
+            <div class="ticket-venue">안산문화예술의전당 해돋이극장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2027-01-09(토) 18:00 / 10(일) 17:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">만 7세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">VIP 143,000 / R 132,000 / S 110,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">2시간</span>
+          </div>
+          <p class="ticket-note">1,573석 대극장 · 한도 초과</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('ansan-fly-2027-01')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('ansan-fly-2027-01')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.ansanart.com/">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="seosan-hoduk-2027-01" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">⭐ 서산 · 1월 최고 추천</span><span class="badge month">1월</span><span class="badge region">충남·세종</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">가족뮤지컬 &lt;호두까기 인형&gt;</h3>
+            <div class="ticket-venue">서산시문화회관 대공연장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2027-01-09(토) 11:00, 14:00, 16:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">만 2세 이상 (24개월)</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 40,000원 / 사전예약 15,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">60분</span>
+          </div>
+          <p class="ticket-note">티켓링크 단독 · 4매 60,000원(수수료 포함 한도 내)</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('seosan-hoduk-2027-01')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('seosan-hoduk-2027-01')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.ticketlink.co.kr/product/67022">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="dangjin-newyear-2027-01" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">1월 추천</span><span class="badge month">1월</span><span class="badge region">충남·세종</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">당진시민과 함께하는 신년음악회 (김덕수·오정해)</h3>
+            <div class="ticket-venue">당진문예의전당 대공연장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2027-01-09(토) 15:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">8세 이상(초등학생 이상)</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 20,000원 (당진시민 10,000원, 문화회원 중복 시 7,000원)</span>
+            <span class="meta-k">시간</span><span class="meta-v">1시간 40분</span>
+          </div>
+          <p class="ticket-note">세향국악오케스트라·갬블러크루 출연</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('dangjin-newyear-2027-01')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('dangjin-newyear-2027-01')">관람</button>
+            </div>
+            <a class="link-btn" href="https://allgongyeon.com/p/PF308661">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="suwon-kotgumeong-2027-01" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">1월</span><span class="badge month">1월</span><span class="badge region">경기·인천</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">&lt;콧구멍을 후비면&gt;</h3>
+            <div class="ticket-venue">수원 장안구민회관 한누리아트홀</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2027-01-10(일) 13:00, 15:00, 17:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">전체관람가</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 40,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">55분</span>
+          </div>
+          <p class="ticket-note">온라인 예매</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('suwon-kotgumeong-2027-01')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('suwon-kotgumeong-2027-01')">관람</button>
+            </div>
+            <a class="link-btn" href="https://littleshow.kr/show/suwon-kotgumeongeul-hubimyeon-2027-01">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="incheon-art-poop-2027-01" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">1월</span><span class="badge month">1월</span><span class="badge region">경기·인천</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">&lt;누가 내 머리에 똥 쌌어?&gt;</h3>
+            <div class="ticket-venue">인천문화예술회관</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2027-01-16(토)~17(일) 11:00, 14:00, 16:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">24개월 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 50,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">60분</span>
+          </div>
+          <p class="ticket-note">NOL티켓 예매 중</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('incheon-art-poop-2027-01')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('incheon-art-poop-2027-01')">관람</button>
+            </div>
+            <a class="link-btn" href="https://littleshow.kr/search?q=%EB%88%84%EA%B0%80%20%EB%82%B4%20%EB%A8%B8%EB%A6%AC%EC%97%90">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="cheonan-seonghwan-magic-2027-01" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">1월</span><span class="badge month">1월</span><span class="badge region">충남·세종</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">&lt;더:매직서커스&gt; 서커스 마술쇼</h3>
+            <div class="ticket-venue">천안시성환문화회관</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2027-01-16(토)~17(일) 11:00, 14:00, 16:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">24개월 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 50,000원 (기본할인 28,000 / 카톡 조기 21,000원)</span>
+            <span class="meta-k">시간</span><span class="meta-v">60분</span>
+          </div>
+          <p class="ticket-note">NOL티켓 예매 중 · 조기예매 할인 확인</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('cheonan-seonghwan-magic-2027-01')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('cheonan-seonghwan-magic-2027-01')">관람</button>
+            </div>
+            <a class="link-btn" href="https://nol.yanolja.com/ticket/products/26016443">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="namdong-bebefin-2027-01" data-age="infant">
+          <div class="ticket-badges">
+            <span class="badge pick">1월 · 인천 인기 9위</span><span class="badge month">1월</span><span class="badge region">경기·인천</span><span class="badge age age-infant">🍼 유아</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">&lt;베베핀, 두근두근 새친구&gt; 인천</h3>
+            <div class="ticket-venue">남동소래아트홀 소래극장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2027-01-16(토)~17(일) 11:00, 14:00, 16:30</span>
+            <span class="meta-k">연령</span><span class="meta-v">12개월 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">VIP석 77,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">70분</span>
+          </div>
+          <p class="ticket-note">온라인 예매</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('namdong-bebefin-2027-01')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('namdong-bebefin-2027-01')">관람</button>
+            </div>
+            <a class="link-btn" href="https://littleshow.kr/show/namdong-bebepin-dugeundugeun-saechingu-2027-01">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="ansan-takipoo-2027-01" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">1월</span><span class="badge month">1월</span><span class="badge region">경기·인천</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">&lt;타키포오, 몬스터 전쟁의 서막&gt;</h3>
+            <div class="ticket-venue">안산문화예술의전당 달맞이극장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2027-01-16(토) 11:00·14:00·16:30 / 17(일) 11:00·14:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">24개월 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 70,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">75분</span>
+          </div>
+          <p class="ticket-note">온라인 예매</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('ansan-takipoo-2027-01')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('ansan-takipoo-2027-01')">관람</button>
+            </div>
+            <a class="link-btn" href="https://littleshow.kr/show/ansan-takipoo-monseuteo-jeonjaengui-seomak-deo-jombi-2027-01">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="seosan-newyear-2027-01" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">1월 대표</span><span class="badge month">1월</span><span class="badge region">충남·세종</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">2027 신년음악회 with 한주헌, 소향, 오스틴 킴</h3>
+            <div class="ticket-venue">서산시문화회관 대공연장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2027-01-22(금) 19:30</span>
+            <span class="meta-k">연령</span><span class="meta-v">7세 이상(초등학생 이상)</span>
+            <span class="meta-k">가격</span><span class="meta-v">티켓오픈 전 (2026년 신년음악회 전석 10,000원)</span>
+            <span class="meta-k">시간</span><span class="meta-v">미공지(전년 80분)</span>
+          </div>
+          <p class="ticket-note">1인 4매 제한 · 티켓오픈 서산시문화회관 누리집 공지 확인</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('seosan-newyear-2027-01')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('seosan-newyear-2027-01')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.seosan.go.kr/culture/index.do">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="incheon-art-fly-2027-01" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">콘서트</span><span class="badge month">1월</span><span class="badge region">경기·인천</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">2027 FLY TO THE SKY TOUR : Ⅱ - 인천</h3>
+            <div class="ticket-venue">인천문화예술회관 대공연장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2027-01-23(토) 18:00 / 24(일) 17:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">8세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">VIP석 143,000원 / R석 132,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">2시간</span>
+          </div>
+          <p class="ticket-note">바이브·김조한·브라이언 · 한도 초과</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('incheon-art-fly-2027-01')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('incheon-art-fly-2027-01')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.incheon.go.kr/art">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="incheon-art-letitgo-2027-01" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">1월 · 인천 인기 8위</span><span class="badge month">1월</span><span class="badge region">경기·인천</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">&lt;렛잇고3&gt; (겨울왕국)</h3>
+            <div class="ticket-venue">인천문화예술회관</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2027-01-23(토) 14·16시 / 24(일) 11·14시</span>
+            <span class="meta-k">연령</span><span class="meta-v">24개월 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 40,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">65분</span>
+          </div>
+          <p class="ticket-note">티켓링크 예매 중</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('incheon-art-letitgo-2027-01')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('incheon-art-letitgo-2027-01')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.ticketlink.co.kr/product/67108">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="suwon-sinderella-2027-01" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">1월 · 1.19만</span><span class="badge month">1월</span><span class="badge region">경기·인천</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">&lt;신데렐라&gt;</h3>
+            <div class="ticket-venue">수원 장안구민회관 한누리아트홀</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2027-01-23(토) 11:00, 14:00, 16:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">전체관람가</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 35,000원 (사전예약 11,900원)</span>
+            <span class="meta-k">시간</span><span class="meta-v">55분</span>
+          </div>
+          <p class="ticket-note">온라인 예매</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('suwon-sinderella-2027-01')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('suwon-sinderella-2027-01')">관람</button>
+            </div>
+            <a class="link-btn" href="https://littleshow.kr/show/suwon-sinderelra-2027-01">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="ansan-quad-2027-01" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">연극</span><span class="badge month">1월</span><span class="badge region">경기·인천</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">쿼드, 연극의 질문들: 이성열, &lt;화염&gt;</h3>
+            <div class="ticket-venue">안산문화예술의전당</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2027-01-23(토)~24(일) 14:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">만 16세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 30,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">3시간 10분</span>
+          </div>
+          <p class="ticket-note">예수정·서진 출연 · 16세 이상</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('ansan-quad-2027-01')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('ansan-quad-2027-01')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.ansanart.com/">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="suwon-sandmagic-2027-01" data-age="kid">
+          <div class="ticket-badges">
+            <span class="badge pick">1월</span><span class="badge month">1월</span><span class="badge region">경기·인천</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">&lt;신비한 샌드매직쇼: 사라진 모래상자&gt;</h3>
+            <div class="ticket-venue">수원 장안구민회관 한누리아트홀</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2027-01-24(일) 13:00, 15:00, 17:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">24개월 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 40,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">60분</span>
+          </div>
+          <p class="ticket-note">온라인 예매</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('suwon-sandmagic-2027-01')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('suwon-sandmagic-2027-01')">관람</button>
+            </div>
+            <a class="link-btn" href="https://littleshow.kr/show/suwon-sinbihan-saendeumaejiksyo-sarajin-moraesangja-2027-01">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="seosan-junglebook-2027-01" data-age="infant,kid">
+          <div class="ticket-badges">
+            <span class="badge pick">⭐ 서산 · 1월</span><span class="badge month">1월</span><span class="badge region">충남·세종</span><span class="badge age age-infant">🍼 유아</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">가족뮤지컬 &lt;정글북&gt;</h3>
+            <div class="ticket-venue">서산시문화회관 대공연장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2027-01-24(일) 11:00, 14:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">전체관람가</span>
+            <span class="meta-k">가격</span><span class="meta-v">사전예약 9,900원 / 현장 14,900원</span>
+            <span class="meta-k">시간</span><span class="meta-v">50분</span>
+          </div>
+          <p class="ticket-note">네이버 예약 진행 중 · 4매 39,600원</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('seosan-junglebook-2027-01')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('seosan-junglebook-2027-01')">관람</button>
+            </div>
+            <a class="link-btn" href="https://booking.naver.com/booking/12/bizes/1776641">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="cheonan-newyear-2027-01" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">1월 추천</span><span class="badge month">1월</span><span class="badge region">충남·세종</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">천안예술의전당 신년음악회: NEW YEAR&#x27;S MUSICAL GALA</h3>
+            <div class="ticket-venue">천안예술의전당 대공연장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2027-01-24(일) 15:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">8세 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 30,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">1시간 40분</span>
+          </div>
+          <p class="ticket-note">신영숙·민우혁·백인태·유슬기 출연 · 4인 120,000원</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('cheonan-newyear-2027-01')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('cheonan-newyear-2027-01')">관람</button>
+            </div>
+            <a class="link-btn" href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&amp;mt20Id=PF308053">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="incheon-art-newyear-2027-01" data-age="adult">
+          <div class="ticket-badges">
+            <span class="badge pick">새해음악회</span><span class="badge month">1월</span><span class="badge region">경기·인천</span><span class="badge age age-adult">🎭 성인·일반</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">인천시립교향악단 제451회 정기연주회 &lt;2027 새해음악회&gt;</h3>
+            <div class="ticket-venue">인천문화예술회관 대공연장</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2027-01-29(금) 19:30</span>
+            <span class="meta-k">연령</span><span class="meta-v">초등학생 이상</span>
+            <span class="meta-k">가격</span><span class="meta-v">전석 20,000원</span>
+            <span class="meta-k">시간</span><span class="meta-v">미표기</span>
+          </div>
+          <p class="ticket-note">4인 80,000원(한도 내) · 인천시향</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('incheon-art-newyear-2027-01')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('incheon-art-newyear-2027-01')">관람</button>
+            </div>
+            <a class="link-btn" href="https://www.incheon.go.kr/art">예매·확인 ↗</a>
+          </div>
+        </article>
+        <article class="ticket" data-id="incheon-art-ttongboki-2027-01" data-age="kid">
+          <div class="ticket-badges">
+            <span class="badge pick">1월 · 1.99만</span><span class="badge month">1월</span><span class="badge region">경기·인천</span><span class="badge age age-kid">🧒 초등</span>
+          </div>
+          <div>
+            <h3 class="ticket-title">&lt;똥볶이 할멈: 정의의 맛&gt;</h3>
+            <div class="ticket-venue">인천문화예술회관</div>
+          </div>
+          <div class="meta-list">
+            <span class="meta-k">일시</span><span class="meta-v">2027-01-30(토) 11:00, 14:00, 16:00</span>
+            <span class="meta-k">연령</span><span class="meta-v">전체관람가</span>
+            <span class="meta-k">가격</span><span class="meta-v">R석 19,900원</span>
+            <span class="meta-k">시간</span><span class="meta-v">70분</span>
+          </div>
+          <p class="ticket-note">온라인 예매</p>
+          <div class="ticket-foot">
+            <div class="toggles">
+              <button class="icon-btn wish-btn" onclick="toggleWish('incheon-art-ttongboki-2027-01')">♡ 찜</button>
+              <button class="icon-btn done-btn" onclick="toggleDone('incheon-art-ttongboki-2027-01')">관람</button>
+            </div>
+            <a class="link-btn" href="https://littleshow.kr/show/namdong-ttongboki-halmeom-jeonguiui-mat-2027-01">예매·확인 ↗</a>
+          </div>
+        </article>
+  </div>
+  <div class="empty" id="perfEmpty" style="display:none">조건에 맞는 공연이 없어요. 필터나 검색어를 바꿔 보세요.</div>
+
+  <div class="section-head" id="venuesSection">
+    <h2 class="section-title">지원 대상 공연장 전체 (20곳)</h2>
+    <span class="section-count">탭하면 해당 공연장 필터</span>
+  </div>
+  <div class="venue-grid" id="venueGrid"></div>
+</div>
+
+<script>
+const PERFORMANCES = [
+  {
+    "id": "seosan-hiphop-2026-12",
+    "title": "기획공연 힙합콘서트 낭만비행: 원슈타인 & 자이언티",
+    "venue": "서산시문화회관 대공연장",
+    "venueKey": "서산시문화회관",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-11",
+    "dates": "2026-12-11(금) 19:30",
+    "age": "관람연령은 예매처 공지 확인",
+    "price": "S석 40,000원 / A석 30,000원",
+    "runtime": "미표기",
+    "badge": "오늘 공연",
+    "note": "서산에서 유일한 힙합 콘서트 · 당일 잔여석은 현장·전화(041-661-8031) 확인",
+    "url": "https://www.seosan.go.kr/culture/index.do",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "hwaseong-bebefin-2026-12",
+    "title": "<베베핀, 두근두근 새친구>",
+    "venue": "화성아트홀 (화성시민회관)",
+    "venueKey": "화성시민회관",
+    "region": "경기·인천",
+    "month": "2026-12",
+    "start": "2026-12-12",
+    "dates": "2026-12-12(토) 11:00, 14:00, 16:30",
+    "age": "12개월 이상",
+    "price": "VIP 77,000원 / R 55,000원",
+    "runtime": "70분",
+    "badge": "이번 주말",
+    "note": "NOL 예매 중 · 1인 1티켓(36개월 미만도 티켓 필요)",
+    "url": "https://nol.yanolja.com/ticket/products/26015180",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "hwaseong-kimdaejin-2026-12",
+    "title": "김대진 with Rising Artist Ⅱ",
+    "venue": "반석아트홀 (동탄복합문화센터)",
+    "venueKey": "화성시민회관",
+    "region": "경기·인천",
+    "month": "2026-12",
+    "start": "2026-12-12",
+    "dates": "2026-12-12(토) 17:00",
+    "age": "8세(초등학생) 이상",
+    "price": "전석 30,000원",
+    "runtime": "1시간 50분",
+    "badge": "클래식",
+    "note": "피아노 김대진 + 한예종 신예 협연 · 동탄역 인근",
+    "url": "https://hac.hcf.or.kr/pfmc/list.do?sc_pfmcSeCd=001",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "suwon-jangan-santa-2026-12",
+    "title": "뮤지컬 <메리크리스마스 산타할아버지>",
+    "venue": "수원 장안구민회관 한누리아트홀",
+    "venueKey": "장안구민회관",
+    "region": "경기·인천",
+    "month": "2026-12",
+    "start": "2026-12-12",
+    "dates": "2026-12-12(토) 13·15·17시 / 13(일) 11·14·16시",
+    "age": "전체관람가",
+    "price": "전석 40,000원",
+    "runtime": "60분",
+    "badge": "이번 주말",
+    "note": "네이버N예약·예스24 예매 중",
+    "url": "https://littleshow.kr/show/suwon-merikeuriseumaseu-santahalabeoji-2026-12",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "sejong-superwings-2026-12",
+    "title": "뮤지컬 <슈퍼윙스> 세종",
+    "venue": "세종문화예술회관 대공연장",
+    "venueKey": "세종문화예술회관",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-12",
+    "dates": "2026-12-12(토) 11:00, 14:00, 16:30",
+    "age": "전체관람가",
+    "price": "사전예약 19,900원 (정가 50,000원)",
+    "runtime": "70분",
+    "badge": "이번 주말",
+    "note": "4매 79,600원(지원 한도 내) · 티켓링크·NOL 예매 중",
+    "url": "https://www.ticketlink.co.kr/product/65930",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "cheonan-seonghwan-jipsatv-2026-12",
+    "title": "뮤지컬 <집사TV 시즌2 Part.2>",
+    "venue": "천안시성환문화회관 대공연장",
+    "venueKey": "천안성환문화회관",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-12",
+    "dates": "2026-12-12(토) 11:00·14:00·16:30 / 13(일) 11:00·14:00",
+    "age": "24개월 이상",
+    "price": "정가 70,000원 (회관 할인 39,500원)",
+    "runtime": "70분",
+    "badge": "이번 주말 · 충남 인기 1위",
+    "note": "티켓링크·NOL 예매 중 · 4매 158,000원(한도 초과)",
+    "url": "https://www.ticketlink.co.kr/bridge/1342",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "dangjin-classic-2026-12",
+    "title": "사랑과 감사의 하모니 콘서트: 겨울밤의 클래식 산책",
+    "venue": "당진문예의전당 대공연장",
+    "venueKey": "당진문예의전당",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-12",
+    "dates": "2026-12-12(토) 17:00",
+    "age": "만 7세 이상",
+    "price": "전석 5,000원",
+    "runtime": "1시간 30분",
+    "badge": "5천원 클래식",
+    "note": "당진음악협회 정기 콘서트 · 4인 20,000원",
+    "url": "http://www.dangjinart.kr/",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "dogo-deokgu-2026-12",
+    "title": "인형극 <덕구야 장터 가자>",
+    "venue": "아산 도고아트홀",
+    "venueKey": "아산도고아트홀",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-12",
+    "dates": "2026-12-12(토)~13(일) 13:30, 15:30",
+    "age": "전체관람가 (36개월 미만 무료)",
+    "price": "전석 5,000원 (성인2+아이 10,000원)",
+    "runtime": "45분",
+    "badge": "⭐ 이번 주말 마지막",
+    "note": "서산에서 차 40~50분 · 13일(일) 종료 · 도고아트홀 회원 로그인 예매(당일 12:00 잔여석 현장 매표)",
+    "url": "https://dogoarthall.co.kr/ko/02/show/view/49/",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "incheon-seogu-nutcracker-2026-12",
+    "title": "정형일 BALLET CREATIVE <호두까기 인형>",
+    "venue": "서해구문화회관 대공연장",
+    "venueKey": "인천서구문화회관",
+    "region": "경기·인천",
+    "month": "2026-12",
+    "start": "2026-12-12",
+    "dates": "2026-12-12(토) 회차는 예매처 확인",
+    "age": "만 5세 이상",
+    "price": "전석 40,000원",
+    "runtime": "미표기",
+    "badge": "발레",
+    "note": "서구 공동기획 발레 · 4인 160,000원(한도 초과)",
+    "url": "https://www.seo.incheon.kr/open_content/culture/cultureListAll.do",
+    "aud": [
+      "kid",
+      "adult"
+    ]
+  },
+  {
+    "id": "namdong-hanwoongwon-2026-12",
+    "title": "한웅원밴드 X 유태평양: 그루브 in 판소리",
+    "venue": "남동소래아트홀 소래극장",
+    "venueKey": "남동소래아트홀",
+    "region": "경기·인천",
+    "month": "2026-12",
+    "start": "2026-12-12",
+    "dates": "2026-12-12(토) 16:00",
+    "age": "만 7세 이상",
+    "price": "전석 20,000원",
+    "runtime": "1시간 20분",
+    "badge": "판소리X밴드",
+    "note": "국악과 재즈의 만남 · 4인 80,000원",
+    "url": "https://www.namdongcf.or.kr/",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "yesan-sauichanmi-2026-12",
+    "title": "뮤지컬 <사의 찬미>",
+    "venue": "충남도청 문예회관 (예산 삽교)",
+    "venueKey": "충청남도청문예회관",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-14",
+    "dates": "2026-12-14(월) 19:30 / 15(화) 19:30",
+    "age": "만 14세 이상",
+    "price": "R석 30,000원 / S석 25,000원 / A석 20,000원",
+    "runtime": "1시간 40분",
+    "badge": "뮤지컬",
+    "note": "이진혁·정지은·김재범 출연 · 2회차 12/15",
+    "url": "https://www.chungnam.go.kr/art.do",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "sejong-winter-symphony-2026-12",
+    "title": "세종문화예술회관 송년특별공연: A Winter Symphony",
+    "venue": "세종문화예술회관 대공연장",
+    "venueKey": "세종문화예술회관",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-16",
+    "dates": "2026-12-16(수) 19:30",
+    "age": "만 7세 이상",
+    "price": "R석 35,000원 / S석 20,000원",
+    "runtime": "1시간 30분",
+    "badge": "송년 클래식",
+    "note": "백윤학·김현수 출연 · 조치원",
+    "url": "https://www.sjac.or.kr/culture/main/view",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "incheon-seogu-songnyeon-2026-12",
+    "title": "2026 송년음악회 <라흐마니노프 3개의 피아노 협주곡>",
+    "venue": "서해구문화회관 대공연장",
+    "venueKey": "인천서구문화회관",
+    "region": "경기·인천",
+    "month": "2026-12",
+    "start": "2026-12-17",
+    "dates": "2026-12-17(목) 19:30",
+    "age": "초등학생 이상",
+    "price": "S석 20,000원(1층) / R석 10,000원(2층)",
+    "runtime": "미표기",
+    "badge": "송년 클래식",
+    "note": "일리야 라쉬코프스키 협연 · R석은 4인 40,000원",
+    "url": "https://www.seo.incheon.kr/open_content/culture/cultureListAll.do",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "dangjin-scapin-2026-12",
+    "title": "국립극단 연극 <스카팽>",
+    "venue": "당진문예의전당 대공연장",
+    "venueKey": "당진문예의전당",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-18",
+    "dates": "2026-12-18(금) 19:30 / 19(토)·20(일) 14:00",
+    "age": "만 7세 이상",
+    "price": "전석 20,000원",
+    "runtime": "2시간",
+    "badge": "국립극단",
+    "note": "4인 80,000원(지원 한도 내) · 몰리에르 희극",
+    "url": "http://www.dangjinart.kr/",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "namdong-appawa-2026-12",
+    "title": "어린이 참여공연 <아빠와 난 초등1학년>",
+    "venue": "남동소래아트홀 소래극장",
+    "venueKey": "남동소래아트홀",
+    "region": "경기·인천",
+    "month": "2026-12",
+    "start": "2026-12-18",
+    "dates": "2026-12-18(금) 19:30 / 19(토) 11:00, 14:00, 16:30",
+    "age": "36개월 이상",
+    "price": "전석 40,000원 (사전예약 12,900원)",
+    "runtime": "70분",
+    "badge": "36개월+ · 1.29만",
+    "note": "금요일 저녁 회차 있음 · 온라인 예매",
+    "url": "https://littleshow.kr/show/namdong-eorini-chamyeogongyeon-appawa-nan-chodeung1haknyeon-2026-12",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "sejong-dresser-2026-12",
+    "title": "연극 <더 드레서>",
+    "venue": "세종예술의전당",
+    "venueKey": "세종예술의전당",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-18",
+    "dates": "2026-12-18(금) 19:30 / 19(토) 15:00",
+    "age": "만 11세 이상",
+    "price": "R석 50,000원 / S석 40,000원",
+    "runtime": "1시간 40분",
+    "badge": "연극",
+    "note": "박근형·정동환·송승환·오만석 출연 · NOL 예매 중",
+    "url": "https://nol.yanolja.com/ticket/products/26012370",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "ansan-sea-2026-12",
+    "title": "연극 <해수면 8천미터 지평선에서>",
+    "venue": "안산문화예술의전당",
+    "venueKey": "안산문화예술의전당",
+    "region": "경기·인천",
+    "month": "2026-12",
+    "start": "2026-12-18",
+    "dates": "2026-12-18(금) 19:30 / 19(토)·20(일) 15:00",
+    "age": "만 7세 이상",
+    "price": "전석 30,000원",
+    "runtime": "1시간 20분",
+    "badge": "연극",
+    "note": "김수현·윤현길 출연",
+    "url": "https://www.ansanart.com/",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "cheonan-opera-rita-2026-12",
+    "title": "오페라 <리타> (Opera Rita)",
+    "venue": "천안예술의전당",
+    "venueKey": "천안예술의전당",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-18",
+    "dates": "2026-12-18(금) 19:30 / 19(토) 15:00",
+    "age": "6세 이상",
+    "price": "전석 20,000원",
+    "runtime": "1시간 50분",
+    "badge": "오페라",
+    "note": "천안오페라단 · 전석 2만원이라 가족 4인 80,000원",
+    "url": "https://nol.yanolja.com/ticket/products/26017250",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "cheonan-chorus-newyear-2026-12",
+    "title": "천안시립교향악단·합창단 정기연주회: 송년음악회",
+    "venue": "천안예술의전당",
+    "venueKey": "천안예술의전당",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-18",
+    "dates": "2026-12-18(금) 19:30",
+    "age": "8세 이상",
+    "price": "전석 10,000원",
+    "runtime": "1시간 30분",
+    "badge": "1만원",
+    "note": "차영회·이아경·국윤종 출연 · 4인 40,000원",
+    "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306940",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "suwon-jangan-rudolph-2026-12",
+    "title": "<산타와 루돌프>",
+    "venue": "수원 장안구민회관 한누리아트홀",
+    "venueKey": "장안구민회관",
+    "region": "경기·인천",
+    "month": "2026-12",
+    "start": "2026-12-19",
+    "dates": "2026-12-19(토) 11·14·16시 / 20(일) 11·14시",
+    "age": "전 연령",
+    "price": "18,000~20,000원",
+    "runtime": "-",
+    "badge": "12월",
+    "note": "네이버예약·예스24 예매 중",
+    "url": "https://littleshow.kr/show/suwon-santawa-rudolpeu-2026-12",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "dogo-kotgumeong-2026-12",
+    "title": "가족뮤지컬 <콧구멍을 후비면>",
+    "venue": "아산 도고아트홀",
+    "venueKey": "아산도고아트홀",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-19",
+    "dates": "2026-12-19(토)~20(일) 13:30, 15:30",
+    "age": "전체관람가 (36개월 미만 무료)",
+    "price": "전석 5,000원",
+    "runtime": "약 45분",
+    "badge": "5천원",
+    "note": "도고아트홀 회원 로그인 예매 · 당일 12:00 잔여석 현장 매표",
+    "url": "https://dogoarthall.co.kr/ko/02/show/view/50/",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "gyeyang-nangman-2026-12",
+    "title": "낭만콘서트 뮤직페스타 season2: 자전거 탄 풍경 & 여행스케치",
+    "venue": "계양문화회관 대공연장",
+    "venueKey": "인천계양문화회관",
+    "region": "경기·인천",
+    "month": "2026-12",
+    "start": "2026-12-19",
+    "dates": "2026-12-19(토) 17:00",
+    "age": "만 7세 이상",
+    "price": "전석 30,000원",
+    "runtime": "미표기",
+    "badge": "포크 콘서트",
+    "note": "부모 세대 포크 무대 · 계양구청 옆",
+    "url": "http://www.gysiseol.or.kr/culturebuilding/main/index.php",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "incheon-art-gwanghwamun-2026-12",
+    "title": "뮤지컬 <광화문연가> 인천",
+    "venue": "인천문화예술회관 대공연장",
+    "venueKey": "인천문화예술회관",
+    "region": "경기·인천",
+    "month": "2026-12",
+    "start": "2026-12-19",
+    "dates": "2026-12-19(토)~20(일) 14:00, 18:30",
+    "age": "8세 이상",
+    "price": "VIP 158,000 / R 138,000 / S 110,000 / A 88,000원",
+    "runtime": "2시간 30분",
+    "badge": "뮤지컬",
+    "note": "손준호·이석훈·차지연 · 유료회원 20% 할인",
+    "url": "https://www.incheon.go.kr/art",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "hwaseong-harmonize-2026-12",
+    "title": "송년기획 <하모나이즈 콘서트> Winter&Christmas with 손승연",
+    "venue": "화성아트홀 (화성시민회관)",
+    "venueKey": "화성시민회관",
+    "region": "경기·인천",
+    "month": "2026-12",
+    "start": "2026-12-19",
+    "dates": "2026-12-19(토) 17:00",
+    "age": "8세(초등학생) 이상",
+    "price": "R석 40,000원 / S석 30,000원",
+    "runtime": "1시간 40분",
+    "badge": "송년 콘서트",
+    "note": "손승연 크리스마스 무대 · 병점 유앤아이센터",
+    "url": "https://hac.hcf.or.kr/pfmc/list.do?sc_pfmcSeCd=001",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "yesan-hoduk-2026-12",
+    "title": "발레 <호두까기인형> (충남도청)",
+    "venue": "충남도청 문예회관 (예산 삽교)",
+    "venueKey": "충청남도청문예회관",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-21",
+    "dates": "2026-12-21(월) 19:30 / 22(화) 19:30",
+    "age": "48개월 이상",
+    "price": "R석 30,000원 / S석 25,000원 / A석 20,000원",
+    "runtime": "2시간",
+    "badge": "발레",
+    "note": "1회차 12/21 김민영·박종희, 2회차 12/22",
+    "url": "https://www.chungnam.go.kr/art.do",
+    "aud": [
+      "kid",
+      "adult"
+    ]
+  },
+  {
+    "id": "ansan-gujabeom-2026-12",
+    "title": "구자범의 겨울 음악회 Melancholy in Christmas",
+    "venue": "안산문화예술의전당 달맞이극장",
+    "venueKey": "안산문화예술의전당",
+    "region": "경기·인천",
+    "month": "2026-12",
+    "start": "2026-12-23",
+    "dates": "2026-12-23(수) 19:30",
+    "age": "만 7세 이상",
+    "price": "R석 30,000원 / S석 20,000원 / A석 10,000원",
+    "runtime": "1시간 20분",
+    "badge": "클래식",
+    "note": "A석 10,000원이면 4인 40,000원",
+    "url": "https://www.ansanart.com/",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "namdong-matine-2026-12",
+    "title": "마티네콘서트 마실: 반쪽이 이야기",
+    "venue": "남동소래아트홀 소래극장",
+    "venueKey": "남동소래아트홀",
+    "region": "경기·인천",
+    "month": "2026-12",
+    "start": "2026-12-23",
+    "dates": "2026-12-23(수) 11:00",
+    "age": "만 7세 이상",
+    "price": "전석 10,000원",
+    "runtime": "1시간",
+    "badge": "1만원 국악",
+    "note": "낮 11시 공연 · 아이와 방학 전 관람용",
+    "url": "https://www.namdongcf.or.kr/",
+    "aud": [
+      "kid",
+      "adult"
+    ]
+  },
+  {
+    "id": "dangjin-josumi-2026-12",
+    "title": "소프라노 조수미: 세계무대 데뷔 40주년 기념 콘서트",
+    "venue": "당진문예의전당 대공연장",
+    "venueKey": "당진문예의전당",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-23",
+    "dates": "2026-12-23(수) 19:30",
+    "age": "만 7세 이상",
+    "price": "R석 90,000원 / S석 70,000원 / A석 50,000원 / B석 30,000원",
+    "runtime": "2시간",
+    "badge": "조수미",
+    "note": "B석 30,000원이면 지원 한도 내 2매 가능",
+    "url": "http://www.dangjinart.kr/",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "yesan-junglelife-2026-12",
+    "title": "뮤지컬 <정글라이프>",
+    "venue": "충남도청 문예회관 (예산 삽교)",
+    "venueKey": "충청남도청문예회관",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-24",
+    "dates": "2026-12-24(목) 19:30",
+    "age": "8세 이상",
+    "price": "R석 20,000원 / S석 15,000원 / A석 10,000원",
+    "runtime": "1시간 50분",
+    "badge": "크리스마스 이브",
+    "note": "4인 A석 40,000원 · 초등 고학년부터",
+    "url": "https://www.chungnam.go.kr/art.do",
+    "aud": [
+      "kid",
+      "adult"
+    ]
+  },
+  {
+    "id": "suwon-baekseol-2026-12",
+    "title": "<백설공주>",
+    "venue": "수원 장안구민회관 한누리아트홀",
+    "venueKey": "장안구민회관",
+    "region": "경기·인천",
+    "month": "2026-12",
+    "start": "2026-12-25",
+    "dates": "2026-12-25(금) 11·14·16시 / 26(토) 11·14시",
+    "age": "전체관람가",
+    "price": "현장 35,000원 / 사전예약 9,900원",
+    "runtime": "50분",
+    "badge": "9,900원",
+    "note": "4매 39,600원(한도 내) · 온라인 예매",
+    "url": "https://littleshow.kr/show/suwon-baekseolgongju-2026-12",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "incheon-seogu-junglebook-2026-12",
+    "title": "<정글북>",
+    "venue": "인천서해구문화회관 (구 서구문화회관)",
+    "venueKey": "인천서구문화회관",
+    "region": "경기·인천",
+    "month": "2026-12",
+    "start": "2026-12-25",
+    "dates": "2026-12-25(금) 11:00, 14:00, 16:00 / 26(토) 11:00, 14:00",
+    "age": "전체관람가",
+    "price": "R석 55,000원",
+    "runtime": "60분",
+    "badge": "크리스마스 · 인천 인기 6위",
+    "note": "NOL·티켓링크 예매 중",
+    "url": "https://littleshow.kr/show/incheon-seogu-jeonggeulbuk-2026-12",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "incheon-seogu-hoduk-2026-12",
+    "title": "<호두까기인형> (소공연장)",
+    "venue": "인천서해구문화회관 (구 서구문화회관)",
+    "venueKey": "인천서구문화회관",
+    "region": "경기·인천",
+    "month": "2026-12",
+    "start": "2026-12-25",
+    "dates": "2026-12-25(금) 11:00, 14:00, 16:00",
+    "age": "전체관람가",
+    "price": "특별가 14,900원",
+    "runtime": "50분",
+    "badge": "크리스마스 · 1.49만",
+    "note": "소공연장 · 네이버 예약",
+    "url": "https://booking.naver.com/booking/12/bizes/1742111",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "sejong-santa-bremen-2026-12",
+    "title": "뮤지컬 <산타클로스와 브레멘음악대>",
+    "venue": "세종문화예술회관 대공연장",
+    "venueKey": "세종문화예술회관",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-25",
+    "dates": "2026-12-25(금)~26(토) 11:00, 14:00, 16:00",
+    "age": "24개월 이상",
+    "price": "전석 40,000원 (상시할인 24,000원)",
+    "runtime": "55분",
+    "badge": "크리스마스 · 세종 인기 1위",
+    "note": "네이버예약·NOL·예스24 예매 중",
+    "url": "https://littleshow.kr/show/sejongsi-santakeulroseuwa-beuremeneumakdae-2026-12",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "dangjin-hoduk-2026-12",
+    "title": "뮤지컬 <호두까기인형>",
+    "venue": "당진문예의전당 대공연장",
+    "venueKey": "당진문예의전당",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-25",
+    "dates": "2026-12-25(금) 11:00, 14:00, 16:00",
+    "age": "20개월 이상",
+    "price": "전석 50,000원 / 예매할인 27,500원 / 4인 25,000원",
+    "runtime": "55분",
+    "badge": "크리스마스 · 가까움",
+    "note": "티켓링크·NOL 예매 중 · 3매 82,500원(4매는 한도 초과)",
+    "url": "https://www.ticketlink.co.kr/product/66573",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "dogo-eorinwangja-2026-12",
+    "title": "참여놀이극 <어린왕자를 찾아서>",
+    "venue": "아산 도고아트홀",
+    "venueKey": "아산도고아트홀",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-25",
+    "dates": "2026-12-25(금) 13:30, 15:30",
+    "age": "전체관람가 (36개월 미만 무료)",
+    "price": "전석 5,000원",
+    "runtime": "약 45분",
+    "badge": "크리스마스",
+    "note": "크리스마스 특별공연 · 도고아트홀 회원 예매",
+    "url": "https://dogoarthall.co.kr/ko/02/show/view/51/",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "incheon-gyeyang-rapunzel-2026-12",
+    "title": "<라푼젤>",
+    "venue": "인천계양문화회관 대공연장",
+    "venueKey": "인천계양문화회관",
+    "region": "경기·인천",
+    "month": "2026-12",
+    "start": "2026-12-26",
+    "dates": "2026-12-26(토) 13:00, 15:00, 17:00",
+    "age": "전체관람가 (24개월 미만 무료)",
+    "price": "예매할인 22,000원 (정가 40,000원)",
+    "runtime": "55분",
+    "badge": "12월",
+    "note": "NOL티켓 예매 중",
+    "url": "https://nol.yanolja.com/ticket/products/26016624",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "namdong-rudolph-2026-12",
+    "title": "<루돌프와 산타클로스> 인천 남동",
+    "venue": "남동소래아트홀 소래극장",
+    "venueKey": "남동소래아트홀",
+    "region": "경기·인천",
+    "month": "2026-12",
+    "start": "2026-12-26",
+    "dates": "2026-12-26(토) 14·16시 / 27(일) 11·14·16시",
+    "age": "전체관람가",
+    "price": "전석 40,000원 (상시할인 24,000원)",
+    "runtime": "55분",
+    "badge": "12월 · 인천 인기 7위",
+    "note": "온라인 예매",
+    "url": "https://littleshow.kr/show/namdong-rudolpeuwa-santakeulroseu-2026-12",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "ansan-juhyunmi-2026-12",
+    "title": "ASAC 콘서트: 주현미, 가요백년을 노래하다",
+    "venue": "안산문화예술의전당",
+    "venueKey": "안산문화예술의전당",
+    "region": "경기·인천",
+    "month": "2026-12",
+    "start": "2026-12-26",
+    "dates": "2026-12-26(토) 17:00",
+    "age": "만 7세 이상",
+    "price": "1층석 77,000원 / 2층석 55,000원",
+    "runtime": "2시간",
+    "badge": "트로트",
+    "note": "부모님 모시고 가기 좋은 무대",
+    "url": "https://www.ansanart.com/",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "seosan-kandle-2026-12",
+    "title": "The Kandle [서산] - 지브리·디즈니·캐럴",
+    "venue": "서산시문화회관 소공연장",
+    "venueKey": "서산시문화회관",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-26",
+    "dates": "2026-12-26(토) 19:00",
+    "age": "만 5세 이상",
+    "price": "VIP석 40,000원",
+    "runtime": "1시간",
+    "badge": "크리스마스",
+    "note": "하울·키키·토토로·알라딘·캐롤 메들리 · 서산에서 차 5분",
+    "url": "https://www.seosan.go.kr/culture/index.do",
+    "aud": [
+      "kid",
+      "adult"
+    ]
+  },
+  {
+    "id": "sejong-gwanghwamun-2026-12",
+    "title": "뮤지컬 <광화문 연가> 세종",
+    "venue": "세종예술의전당",
+    "venueKey": "세종예술의전당",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-26",
+    "dates": "2026-12-26(토)~27(일) 14:00, 18:30",
+    "age": "만 7세 이상",
+    "price": "VIP 160,000 / R 140,000 / S 110,000 / A 90,000원",
+    "runtime": "2시간 35분",
+    "badge": "뮤지컬",
+    "note": "손준호·이석훈·차지연 출연 · A석 90,000원은 한도 초과",
+    "url": "https://nol.yanolja.com/ticket/products/26013577",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "yesan-choeungjanggun-2026-12",
+    "title": "어린이 뮤지컬 <최영장군과 황금돌원정대>",
+    "venue": "충남도청 문예회관 (예산 삽교)",
+    "venueKey": "충청남도청문예회관",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-26",
+    "dates": "2026-12-26(토) 11:00, 14:00",
+    "age": "24개월 이상",
+    "price": "전석 10,000원",
+    "runtime": "40분",
+    "badge": "가까움 · 1만원",
+    "note": "홍성군·홍주문화관광재단 순회 마지막 회차 · 문의 041-635-3815",
+    "url": "https://www.chungnam.go.kr/art.do",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "suwon-seongnyang-2026-12",
+    "title": "<성냥팔이 소녀>",
+    "venue": "수원 장안구민회관 한누리아트홀",
+    "venueKey": "장안구민회관",
+    "region": "경기·인천",
+    "month": "2026-12",
+    "start": "2026-12-27",
+    "dates": "2026-12-27(일) 13:00, 15:00, 17:00",
+    "age": "24개월 이상",
+    "price": "전석 40,000원",
+    "runtime": "55분",
+    "badge": "12월",
+    "note": "온라인 예매",
+    "url": "https://littleshow.kr/show/suwon-seongnyangpali-sonyeo-2026-12-2",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "cheonan-mozart-2026-12",
+    "title": "천안예술의전당 송년음악회: FROM MOZART TO BEETHOVEN",
+    "venue": "천안예술의전당",
+    "venueKey": "천안예술의전당",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-27",
+    "dates": "2026-12-27(일) 18:00",
+    "age": "만 7세 이상",
+    "price": "R석 70,000원 / S석 50,000원 / A석 30,000원",
+    "runtime": "2시간",
+    "badge": "백건우",
+    "note": "백건우 협연 + 베토벤 9번 합창 · A석 30,000원",
+    "url": "https://nol.yanolja.com/ticket/products/26014389",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "sejong-knco-2026-12",
+    "title": "KNCO와 함께하는 세종예술의전당 송년음악회: JUST BESIDE",
+    "venue": "세종예술의전당",
+    "venueKey": "세종예술의전당",
+    "region": "충남·세종",
+    "month": "2026-12",
+    "start": "2026-12-30",
+    "dates": "2026-12-30(수) 19:30",
+    "age": "8세 이상",
+    "price": "무대석 50,000원 / R석 40,000원 / S석 30,000원",
+    "runtime": "1시간 30분",
+    "badge": "송년음악회",
+    "note": "홍석원·김현서 출연 · S석 30,000원 1인 2매 가능",
+    "url": "https://www.sjac.or.kr/culture/main/view",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "suwon-jangan-magic-2027-01",
+    "title": "<더: 매직서커스>",
+    "venue": "수원 장안구민회관 한누리아트홀",
+    "venueKey": "장안구민회관",
+    "region": "경기·인천",
+    "month": "2027-01",
+    "start": "2027-01-09",
+    "dates": "2027-01-09(토) 11:00, 13:00, 15:00",
+    "age": "24개월 이상",
+    "price": "전석 50,000원",
+    "runtime": "60분",
+    "badge": "1월",
+    "note": "온라인 예매",
+    "url": "https://littleshow.kr/show/suwon-deo-maejikseokeoseu-2027-01",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "namdong-junglebook-2027-01",
+    "title": "<정글북> 인천 남동",
+    "venue": "남동소래아트홀 소래극장",
+    "venueKey": "남동소래아트홀",
+    "region": "경기·인천",
+    "month": "2027-01",
+    "start": "2027-01-09",
+    "dates": "2027-01-09(토) 11:00, 14:00",
+    "age": "전체관람가",
+    "price": "1인권 14,900원 / 특가 9,900원",
+    "runtime": "50분",
+    "badge": "1월 · 9,900원",
+    "note": "온라인 예매",
+    "url": "https://littleshow.kr/show/namdong-jeonggeulbuk-2027-01",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "ansan-fly-2027-01",
+    "title": "FLY TO THE SKY TOUR: Ⅱ [안산]",
+    "venue": "안산문화예술의전당 해돋이극장",
+    "venueKey": "안산문화예술의전당",
+    "region": "경기·인천",
+    "month": "2027-01",
+    "start": "2027-01-09",
+    "dates": "2027-01-09(토) 18:00 / 10(일) 17:00",
+    "age": "만 7세 이상",
+    "price": "VIP 143,000 / R 132,000 / S 110,000원",
+    "runtime": "2시간",
+    "badge": "콘서트",
+    "note": "1,573석 대극장 · 한도 초과",
+    "url": "https://www.ansanart.com/",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "seosan-hoduk-2027-01",
+    "title": "가족뮤지컬 <호두까기 인형>",
+    "venue": "서산시문화회관 대공연장",
+    "venueKey": "서산시문화회관",
+    "region": "충남·세종",
+    "month": "2027-01",
+    "start": "2027-01-09",
+    "dates": "2027-01-09(토) 11:00, 14:00, 16:00",
+    "age": "만 2세 이상 (24개월)",
+    "price": "전석 40,000원 / 사전예약 15,000원",
+    "runtime": "60분",
+    "badge": "⭐ 서산 · 1월 최고 추천",
+    "note": "티켓링크 단독 · 4매 60,000원(수수료 포함 한도 내)",
+    "url": "https://www.ticketlink.co.kr/product/67022",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "dangjin-newyear-2027-01",
+    "title": "당진시민과 함께하는 신년음악회 (김덕수·오정해)",
+    "venue": "당진문예의전당 대공연장",
+    "venueKey": "당진문예의전당",
+    "region": "충남·세종",
+    "month": "2027-01",
+    "start": "2027-01-09",
+    "dates": "2027-01-09(토) 15:00",
+    "age": "8세 이상(초등학생 이상)",
+    "price": "전석 20,000원 (당진시민 10,000원, 문화회원 중복 시 7,000원)",
+    "runtime": "1시간 40분",
+    "badge": "1월 추천",
+    "note": "세향국악오케스트라·갬블러크루 출연",
+    "url": "http://www.dangjinart.kr/",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "suwon-kotgumeong-2027-01",
+    "title": "<콧구멍을 후비면>",
+    "venue": "수원 장안구민회관 한누리아트홀",
+    "venueKey": "장안구민회관",
+    "region": "경기·인천",
+    "month": "2027-01",
+    "start": "2027-01-10",
+    "dates": "2027-01-10(일) 13:00, 15:00, 17:00",
+    "age": "전체관람가",
+    "price": "전석 40,000원",
+    "runtime": "55분",
+    "badge": "1월",
+    "note": "온라인 예매",
+    "url": "https://littleshow.kr/show/suwon-kotgumeongeul-hubimyeon-2027-01",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "incheon-art-poop-2027-01",
+    "title": "<누가 내 머리에 똥 쌌어?>",
+    "venue": "인천문화예술회관",
+    "venueKey": "인천문화예술회관",
+    "region": "경기·인천",
+    "month": "2027-01",
+    "start": "2027-01-16",
+    "dates": "2027-01-16(토)~17(일) 11:00, 14:00, 16:00",
+    "age": "24개월 이상",
+    "price": "전석 50,000원",
+    "runtime": "60분",
+    "badge": "1월",
+    "note": "NOL티켓 예매 중",
+    "url": "https://littleshow.kr/search?q=%EB%88%84%EA%B0%80%20%EB%82%B4%20%EB%A8%B8%EB%A6%AC%EC%97%90",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "cheonan-seonghwan-magic-2027-01",
+    "title": "<더:매직서커스> 서커스 마술쇼",
+    "venue": "천안시성환문화회관",
+    "venueKey": "천안성환문화회관",
+    "region": "충남·세종",
+    "month": "2027-01",
+    "start": "2027-01-16",
+    "dates": "2027-01-16(토)~17(일) 11:00, 14:00, 16:00",
+    "age": "24개월 이상",
+    "price": "전석 50,000원 (기본할인 28,000 / 카톡 조기 21,000원)",
+    "runtime": "60분",
+    "badge": "1월",
+    "note": "NOL티켓 예매 중 · 조기예매 할인 확인",
+    "url": "https://nol.yanolja.com/ticket/products/26016443",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "namdong-bebefin-2027-01",
+    "title": "<베베핀, 두근두근 새친구> 인천",
+    "venue": "남동소래아트홀 소래극장",
+    "venueKey": "남동소래아트홀",
+    "region": "경기·인천",
+    "month": "2027-01",
+    "start": "2027-01-16",
+    "dates": "2027-01-16(토)~17(일) 11:00, 14:00, 16:30",
+    "age": "12개월 이상",
+    "price": "VIP석 77,000원",
+    "runtime": "70분",
+    "badge": "1월 · 인천 인기 9위",
+    "note": "온라인 예매",
+    "url": "https://littleshow.kr/show/namdong-bebepin-dugeundugeun-saechingu-2027-01",
+    "aud": [
+      "infant"
+    ]
+  },
+  {
+    "id": "ansan-takipoo-2027-01",
+    "title": "<타키포오, 몬스터 전쟁의 서막>",
+    "venue": "안산문화예술의전당 달맞이극장",
+    "venueKey": "안산문화예술의전당",
+    "region": "경기·인천",
+    "month": "2027-01",
+    "start": "2027-01-16",
+    "dates": "2027-01-16(토) 11:00·14:00·16:30 / 17(일) 11:00·14:00",
+    "age": "24개월 이상",
+    "price": "전석 70,000원",
+    "runtime": "75분",
+    "badge": "1월",
+    "note": "온라인 예매",
+    "url": "https://littleshow.kr/show/ansan-takipoo-monseuteo-jeonjaengui-seomak-deo-jombi-2027-01",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "seosan-newyear-2027-01",
+    "title": "2027 신년음악회 with 한주헌, 소향, 오스틴 킴",
+    "venue": "서산시문화회관 대공연장",
+    "venueKey": "서산시문화회관",
+    "region": "충남·세종",
+    "month": "2027-01",
+    "start": "2027-01-22",
+    "dates": "2027-01-22(금) 19:30",
+    "age": "7세 이상(초등학생 이상)",
+    "price": "티켓오픈 전 (2026년 신년음악회 전석 10,000원)",
+    "runtime": "미공지(전년 80분)",
+    "badge": "1월 대표",
+    "note": "1인 4매 제한 · 티켓오픈 서산시문화회관 누리집 공지 확인",
+    "url": "https://www.seosan.go.kr/culture/index.do",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "incheon-art-fly-2027-01",
+    "title": "2027 FLY TO THE SKY TOUR : Ⅱ - 인천",
+    "venue": "인천문화예술회관 대공연장",
+    "venueKey": "인천문화예술회관",
+    "region": "경기·인천",
+    "month": "2027-01",
+    "start": "2027-01-23",
+    "dates": "2027-01-23(토) 18:00 / 24(일) 17:00",
+    "age": "8세 이상",
+    "price": "VIP석 143,000원 / R석 132,000원",
+    "runtime": "2시간",
+    "badge": "콘서트",
+    "note": "바이브·김조한·브라이언 · 한도 초과",
+    "url": "https://www.incheon.go.kr/art",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "incheon-art-letitgo-2027-01",
+    "title": "<렛잇고3> (겨울왕국)",
+    "venue": "인천문화예술회관",
+    "venueKey": "인천문화예술회관",
+    "region": "경기·인천",
+    "month": "2027-01",
+    "start": "2027-01-23",
+    "dates": "2027-01-23(토) 14·16시 / 24(일) 11·14시",
+    "age": "24개월 이상",
+    "price": "전석 40,000원",
+    "runtime": "65분",
+    "badge": "1월 · 인천 인기 8위",
+    "note": "티켓링크 예매 중",
+    "url": "https://www.ticketlink.co.kr/product/67108",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "suwon-sinderella-2027-01",
+    "title": "<신데렐라>",
+    "venue": "수원 장안구민회관 한누리아트홀",
+    "venueKey": "장안구민회관",
+    "region": "경기·인천",
+    "month": "2027-01",
+    "start": "2027-01-23",
+    "dates": "2027-01-23(토) 11:00, 14:00, 16:00",
+    "age": "전체관람가",
+    "price": "전석 35,000원 (사전예약 11,900원)",
+    "runtime": "55분",
+    "badge": "1월 · 1.19만",
+    "note": "온라인 예매",
+    "url": "https://littleshow.kr/show/suwon-sinderelra-2027-01",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "ansan-quad-2027-01",
+    "title": "쿼드, 연극의 질문들: 이성열, <화염>",
+    "venue": "안산문화예술의전당",
+    "venueKey": "안산문화예술의전당",
+    "region": "경기·인천",
+    "month": "2027-01",
+    "start": "2027-01-23",
+    "dates": "2027-01-23(토)~24(일) 14:00",
+    "age": "만 16세 이상",
+    "price": "전석 30,000원",
+    "runtime": "3시간 10분",
+    "badge": "연극",
+    "note": "예수정·서진 출연 · 16세 이상",
+    "url": "https://www.ansanart.com/",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "suwon-sandmagic-2027-01",
+    "title": "<신비한 샌드매직쇼: 사라진 모래상자>",
+    "venue": "수원 장안구민회관 한누리아트홀",
+    "venueKey": "장안구민회관",
+    "region": "경기·인천",
+    "month": "2027-01",
+    "start": "2027-01-24",
+    "dates": "2027-01-24(일) 13:00, 15:00, 17:00",
+    "age": "24개월 이상",
+    "price": "전석 40,000원",
+    "runtime": "60분",
+    "badge": "1월",
+    "note": "온라인 예매",
+    "url": "https://littleshow.kr/show/suwon-sinbihan-saendeumaejiksyo-sarajin-moraesangja-2027-01",
+    "aud": [
+      "kid"
+    ]
+  },
+  {
+    "id": "seosan-junglebook-2027-01",
+    "title": "가족뮤지컬 <정글북>",
+    "venue": "서산시문화회관 대공연장",
+    "venueKey": "서산시문화회관",
+    "region": "충남·세종",
+    "month": "2027-01",
+    "start": "2027-01-24",
+    "dates": "2027-01-24(일) 11:00, 14:00",
+    "age": "전체관람가",
+    "price": "사전예약 9,900원 / 현장 14,900원",
+    "runtime": "50분",
+    "badge": "⭐ 서산 · 1월",
+    "note": "네이버 예약 진행 중 · 4매 39,600원",
+    "url": "https://booking.naver.com/booking/12/bizes/1776641",
+    "aud": [
+      "infant",
+      "kid"
+    ]
+  },
+  {
+    "id": "cheonan-newyear-2027-01",
+    "title": "천안예술의전당 신년음악회: NEW YEAR'S MUSICAL GALA",
+    "venue": "천안예술의전당 대공연장",
+    "venueKey": "천안예술의전당",
+    "region": "충남·세종",
+    "month": "2027-01",
+    "start": "2027-01-24",
+    "dates": "2027-01-24(일) 15:00",
+    "age": "8세 이상",
+    "price": "전석 30,000원",
+    "runtime": "1시간 40분",
+    "badge": "1월 추천",
+    "note": "신영숙·민우혁·백인태·유슬기 출연 · 4인 120,000원",
+    "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308053",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "incheon-art-newyear-2027-01",
+    "title": "인천시립교향악단 제451회 정기연주회 <2027 새해음악회>",
+    "venue": "인천문화예술회관 대공연장",
+    "venueKey": "인천문화예술회관",
+    "region": "경기·인천",
+    "month": "2027-01",
+    "start": "2027-01-29",
+    "dates": "2027-01-29(금) 19:30",
+    "age": "초등학생 이상",
+    "price": "전석 20,000원",
+    "runtime": "미표기",
+    "badge": "새해음악회",
+    "note": "4인 80,000원(한도 내) · 인천시향",
+    "url": "https://www.incheon.go.kr/art",
+    "aud": [
+      "adult"
+    ]
+  },
+  {
+    "id": "incheon-art-ttongboki-2027-01",
+    "title": "<똥볶이 할멈: 정의의 맛>",
+    "venue": "인천문화예술회관",
+    "venueKey": "인천문화예술회관",
+    "region": "경기·인천",
+    "month": "2027-01",
+    "start": "2027-01-30",
+    "dates": "2027-01-30(토) 11:00, 14:00, 16:00",
+    "age": "전체관람가",
+    "price": "R석 19,900원",
+    "runtime": "70분",
+    "badge": "1월 · 1.99만",
+    "note": "온라인 예매",
+    "url": "https://littleshow.kr/show/namdong-ttongboki-halmeom-jeonguiui-mat-2027-01",
+    "aud": [
+      "kid"
+    ]
+  }
+];
+
+const VENUES = [
+  {
+    "key": "서산시문화회관",
+    "area": "충남 서산",
+    "note": "12/11 힙합콘서트 · 12/26 The Kandle · 1/9 호두까기 · 1/22 신년음악회 · 1/24 정글북"
+  },
+  {
+    "key": "서산문화원",
+    "area": "충남 서산",
+    "note": "12~1월 유료공연 없음(전시 위주)"
+  },
+  {
+    "key": "태안문화예술회관",
+    "area": "충남 태안",
+    "note": "12~1월 공연 없음(송년음악회 취소)"
+  },
+  {
+    "key": "당진문예의전당",
+    "area": "충남 당진",
+    "note": "12/12 클래식 · 12/18 스카팽 · 12/23 조수미 · 1/9 신년음악회"
+  },
+  {
+    "key": "충청남도청문예회관",
+    "area": "충남 예산",
+    "note": "12/14 사의찬미 · 12/21~22 호두까기 · 12/24 정글라이프 · 12/26 최영장군"
+  },
+  {
+    "key": "세종문화예술회관",
+    "area": "세종",
+    "note": "12/12 슈퍼윙스 · 12/16 A Winter Symphony · 12/24~26 어린이 3편"
+  },
+  {
+    "key": "세종예술의전당",
+    "area": "세종",
+    "note": "12/18 더 드레서 · 12/26 광화문 연가 · 12/30 송년음악회"
+  },
+  {
+    "key": "천안예술의전당",
+    "area": "충남 천안",
+    "note": "12/18 오페라 리타·시립교향악단 · 12/27 송년음악회 · 1/24 신년음악회"
+  },
+  {
+    "key": "천안성환문화회관",
+    "area": "충남 천안",
+    "note": "12/12~13 집사TV · 1/16~17 매직서커스"
+  },
+  {
+    "key": "천안시신부문화회관",
+    "area": "충남 천안",
+    "note": "대관 전시·강당만, 공연 없음"
+  },
+  {
+    "key": "아산도고아트홀",
+    "area": "충남 아산",
+    "note": "12월 3편(전석 5천원) · 1월 편성 미정"
+  },
+  {
+    "key": "화성시민회관",
+    "area": "경기 화성",
+    "note": "12/12 김대진(반석) · 12/19 하모나이즈(화성) · 1월은 대관뿐"
+  },
+  {
+    "key": "화성모두누림센터",
+    "area": "경기 화성",
+    "note": "12/17 청소년오케스트라(무료)만, 유료 없음"
+  },
+  {
+    "key": "수원시민회관",
+    "area": "경기 수원",
+    "note": "12~1월 자체 공연 없음"
+  },
+  {
+    "key": "장안구민회관",
+    "area": "경기 수원",
+    "note": "12~1월 8편(산타·백설·매직·신데렐라 등)"
+  },
+  {
+    "key": "남동소래아트홀",
+    "area": "인천 남동",
+    "note": "12/12 판소리 · 12/23 마티네 · 1/9 정글북 · 1/16 베베핀"
+  },
+  {
+    "key": "인천서구문화회관",
+    "area": "인천 서구",
+    "note": "12/12 발레 호두까기 · 12/17 송년음악회 · 12/25 정글북"
+  },
+  {
+    "key": "인천계양문화회관",
+    "area": "인천 계양",
+    "note": "12/19 낭만콘서트 · 12/26 라푼젤"
+  },
+  {
+    "key": "인천문화예술회관",
+    "area": "인천 남동",
+    "note": "12/19 광화문연가 · 1/23 FLY · 1/29 새해음악회"
+  },
+  {
+    "key": "안산문화예술의전당",
+    "area": "경기 안산",
+    "note": "12/18 연극 · 12/23 클래식 · 12/26 주현미 · 1/9 FLY · 1/23 쿼드"
+  }
+];
+
+const SOON_UNTIL = "2026-12-13";
+
+let stateMonth = sessionStorage.getItem("wf_month") || "all";
+let stateRegion = sessionStorage.getItem("wf_region") || "all";
+let stateQuery = sessionStorage.getItem("wf_query") || "";
+let stateAge = sessionStorage.getItem("wf_age") || "all";
+
+function esc(v) {
+  return String(v == null ? "" : v)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function isWish(id) { return localStorage.getItem("perf_wish_" + id) === "1"; }
+function isDone(id) { return localStorage.getItem("perf_done_" + id) === "1"; }
+function toggleWish(id) {
+  if (isWish(id)) localStorage.removeItem("perf_wish_" + id);
+  else localStorage.setItem("perf_wish_" + id, "1");
+  render();
+}
+function toggleDone(id) {
+  if (isDone(id)) localStorage.removeItem("perf_done_" + id);
+  else localStorage.setItem("perf_done_" + id, "1");
+  render();
+}
+
+function render() {
+  const q = stateQuery.trim().toLowerCase();
+  const filtered = PERFORMANCES.filter(p => {
+    if (stateMonth === "soon") { if (p.start > SOON_UNTIL) return false; }
+    else if (stateMonth !== "all" && p.month !== stateMonth) return false;
+    if (stateRegion === "wish" && !isWish(p.id)) return false;
+    if (stateRegion !== "all" && stateRegion !== "wish" && p.region !== stateRegion) return false;
+    if (stateAge !== "all" && !(p.aud || []).includes(stateAge)) return false;
+    if (q) {
+      const hay = (p.title + " " + p.venue + " " + p.venueKey + " " + p.region + " " + p.dates).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("kpiTotal").textContent = PERFORMANCES.length + "편";
+  document.getElementById("kpiLocal").textContent = PERFORMANCES.filter(p => p.region === "충남·세종").length + "편";
+  document.getElementById("kpiWish").textContent = PERFORMANCES.filter(p => isWish(p.id)).length + "편";
+  document.getElementById("listCount").textContent = filtered.length + "건";
+
+  const visibleIds = new Set(filtered.map(p => p.id));
+  document.querySelectorAll("#perfGrid .ticket").forEach(card => {
+    const id = card.getAttribute("data-id");
+    const show = visibleIds.has(id);
+    card.style.display = show ? "" : "none";
+    if (!show) return;
+    const wish = isWish(id);
+    const done = isDone(id);
+    card.classList.toggle("done", done);
+    const wishBtn = card.querySelector(".wish-btn");
+    const doneBtn = card.querySelector(".done-btn");
+    if (wishBtn) {
+      wishBtn.classList.toggle("on-wish", wish);
+      wishBtn.textContent = wish ? "♥ 찜됨" : "♡ 찜";
+    }
+    if (doneBtn) {
+      doneBtn.classList.toggle("on-done", done);
+      doneBtn.textContent = done ? "✓ 관람" : "관람";
+    }
+  });
+  const emptyEl = document.getElementById("perfEmpty");
+  if (emptyEl) emptyEl.style.display = filtered.length === 0 ? "" : "none";
+
+  const venueGrid = document.getElementById("venueGrid");
+  venueGrid.innerHTML = VENUES.map(v => {
+    const cnt = PERFORMANCES.filter(p => p.venueKey === v.key).length;
+    return `
+      <div class="venue-item" onclick="filterByVenue('${v.key}')">
+        <div>
+          <div class="venue-name">${esc(v.key)}</div>
+          <div class="venue-area">${esc(v.area)} · ${esc(v.note)}</div>
+        </div>
+        <span class="venue-status ${cnt > 0 ? "has" : "none"}">${cnt > 0 ? cnt + "건" : "해당 없음"}</span>
+      </div>
+    `;
+  }).join("");
+}
+
+function filterByVenue(key) {
+  stateMonth = "all";
+  stateRegion = "all";
+  stateQuery = key;
+  sessionStorage.setItem("wf_month", stateMonth);
+  sessionStorage.setItem("wf_region", stateRegion);
+  sessionStorage.setItem("wf_query", stateQuery);
+  document.getElementById("searchInput").value = key;
+  syncTabs();
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function syncTabs() {
+  document.querySelectorAll("#monthTabs .chip").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.month === stateMonth);
+  });
+  document.querySelectorAll("#regionTabs .chip").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.region === stateRegion);
+  });
+  const ageTabsEl = document.getElementById("ageTabs");
+  if (ageTabsEl) ageTabsEl.querySelectorAll(".chip").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.age === stateAge);
+  });
+}
+
+document.getElementById("monthTabs").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  stateMonth = btn.dataset.month;
+  sessionStorage.setItem("wf_month", stateMonth);
+  syncTabs();
+  render();
+});
+
+const ageTabs = document.getElementById("ageTabs");
+if (ageTabs) ageTabs.addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  stateAge = btn.dataset.age;
+  sessionStorage.setItem("wf_age", stateAge);
+  syncTabs();
+  render();
+});
+
+document.getElementById("regionTabs").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  stateRegion = btn.dataset.region;
+  sessionStorage.setItem("wf_region", stateRegion);
+  syncTabs();
+  render();
+});
+
+document.getElementById("searchInput").value = stateQuery;
+document.getElementById("searchInput").addEventListener("input", e => {
+  stateQuery = e.target.value;
+  sessionStorage.setItem("wf_query", stateQuery);
+  render();
+});
+
+document.getElementById("scrollVenuesBtn").addEventListener("click", () => {
+  document.getElementById("venuesSection").scrollIntoView({ behavior: "smooth" });
+});
+
+syncTabs();
+render();
+</script>
+</body>
+</html>
